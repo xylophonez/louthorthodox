@@ -2,6 +2,7 @@
 .blog-post {
   max-width: 65ch;
   margin: 0 auto;
+  padding: 0 1.5rem;
 }
 
 /* Front matter styling */
