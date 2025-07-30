@@ -1,0 +1,29 @@
+{
+  "siteTitle": {
+    "main": "Saint Aidan & Saint Maria's mission, Grimsby",
+    "sub": "Orthodox Christian community"
+  },
+  "phoneNumber": "07936 508413",
+  "links": [
+    {
+      "text": "About",
+      "target": "/about"
+    },
+    {
+      "text": "Services",
+      "target": "/services"
+    },
+    {
+      "text": "Gallery",
+      "target": "/gallery"
+    },
+    {
+      "text": "Videos",
+      "target": "/videos"
+    },
+    {
+      "text": "Contact",
+      "target": "/contact"
+    }
+  ]
+}

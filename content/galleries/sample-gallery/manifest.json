@@ -1,0 +1,24 @@
+{
+  "id": "sample-gallery",
+  "title": "Sample Gallery",
+  "description": "A sample gallery to test the gallery functionality",
+  "timestamp": "2025-07-29T10:00:00Z",
+  "category": "test",
+  "images": [
+    {
+      "filename": "pic1.jpg",
+      "caption": "First sample image",
+      "order": 1
+    },
+    {
+      "filename": "pic2.jpg",
+      "caption": "Second sample image",
+      "order": 2
+    },
+    {
+      "filename": "pic3.jpg",
+      "caption": "Third sample image",
+      "order": 3
+    }
+  ]
+}

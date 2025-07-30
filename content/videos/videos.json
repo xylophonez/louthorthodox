@@ -1,0 +1,28 @@
+{
+  "videos": [
+    {
+      "id": "divine-liturgy",
+      "title": "Divine Liturgy - July 2025",
+      "timestamp": "2025-07-23T10:00:00Z",
+      "description": "Full recording of the Divine Liturgy service",
+      "category": "services",
+      "filename": "divine-liturgy.mp4"
+    },
+    {
+      "id": "feast-holy-prophet-elijah",
+      "title": "Feast of the Holy Prophet Elijah",
+      "timestamp": "2025-07-20T10:00:00Z",
+      "description": "Special service celebrating the Feast of the Holy Prophet Elijah",
+      "category": "feasts",
+      "filename": "feast-holy-prophet-elijah.mp4"
+    },
+    {
+      "id": "church-tour-2025",
+      "title": "Tour of St. Matthew's Church",
+      "timestamp": "2025-07-15T14:00:00Z",
+      "description": "A guided tour of our church building and its icons",
+      "category": "community",
+      "filename": "church-tour-2025.mp4"
+    }
+  ]
+}

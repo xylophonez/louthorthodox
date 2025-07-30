@@ -1,94 +1,34 @@
 import * as React from "react"
-import { Link, graphql } from "gatsby"
-
-import Bio from "../components/bio"
 import Layout from "../components/layout"
 import Seo from "../components/seo"
+import ImagePanel from "../components/image-panel"
+import ServiceInfo from "../components/service-info"
+import NewsletterBox from "../components/newsletter-box"
+import VideoHomilies from "../components/video-homilies"
 
-const BlogIndex = ({ data, location }) => {
-  const siteTitle = data.site.siteMetadata?.title || `Title`
-  const posts = data.allMarkdownRemark.nodes
-
-  if (posts.length === 0) {
-    return (
-      <Layout location={location} title={siteTitle}>
-        <Bio />
-        <p>
-          No blog posts found. Add markdown posts to "content/blog" (or the
-          directory you specified for the "gatsby-source-filesystem" plugin in
-          gatsby-config.js).
-        </p>
-      </Layout>
-    )
-  }
-
+const IndexPage = ({ data, location }) => {
   return (
-    <Layout location={location} title={siteTitle}>
-      <Bio />
-      <ol style={{ listStyle: `none` }}>
-        {posts.map(post => {
-          const title = post.frontmatter.title || post.fields.slug
-
-          return (
-            <li key={post.fields.slug}>
-              <article
-                className="post-list-item"
-                itemScope
-                itemType="http://schema.org/Article"
-              >
-                <header>
-                  <h2>
-                    <Link to={post.fields.slug} itemProp="url">
-                      <span itemProp="headline">{title}</span>
-                    </Link>
-                  </h2>
-                  <small>{post.frontmatter.date}</small>
-                </header>
-                <section>
-                  <p
-                    dangerouslySetInnerHTML={{
-                      __html: post.frontmatter.description || post.excerpt,
-                    }}
-                    itemProp="description"
-                  />
-                </section>
-              </article>
-            </li>
-          )
-        })}
-      </ol>
+    <Layout location={location} title="Saint Aidan & Saint Maria's mission">
+      <div className="max-w-6xl mx-auto py-12 px-4 lg:px-2">
+        <h1 className="text-2xl md:text-3xl lg:text-4xl font-bold mb-8">Welcome to Saint Aidan & Saint Maria's mission</h1>
+        <h2 className="text-lg md:text-xl text-gray-600 -mt-4 md:-mt-6 mb-8">The Orthodox Christian community in Grimsby and Cleethorpes</h2>
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-12">
+          <div className="lg:col-span-2">
+            <ImagePanel />
+          </div>
+          <div className="h-[400px]">
+            <ServiceInfo />
+          </div>
+        </div>
+        <div className="grid gap-6 md:grid-cols-2">
+          <NewsletterBox />
+          <VideoHomilies />
+        </div>
+      </div>
     </Layout>
   )
 }
 
-export default BlogIndex
+export default IndexPage
 
-/**
- * Head export to define metadata for the page
- *
- * See: https://www.gatsbyjs.com/docs/reference/built-in-components/gatsby-head/
- */
-export const Head = () => <Seo title="All posts" />
-
-export const pageQuery = graphql`
-  {
-    site {
-      siteMetadata {
-        title
-      }
-    }
-    allMarkdownRemark(sort: { frontmatter: { date: DESC } }) {
-      nodes {
-        excerpt
-        fields {
-          slug
-        }
-        frontmatter {
-          date(formatString: "MMMM DD, YYYY")
-          title
-          description
-        }
-      }
-    }
-  }
-`
+export const Head = () => <Seo title="Home" />
