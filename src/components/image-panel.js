@@ -3,14 +3,13 @@ import { Link } from "gatsby"
 
 const ImagePanel = () => {
   return (
-    <div 
-      className="relative h-[400px] rounded-lg overflow-hidden"
-      style={{
-        backgroundImage: 'url("/images/church.jpg")',
-        backgroundSize: 'cover',
-        backgroundPosition: 'center'
-      }}
-    >
+    <div className="relative h-[400px] rounded-lg overflow-hidden">
+      <img
+        src="/images/church.jpg"
+        alt="Church exterior"
+        className="absolute inset-0 w-full h-full object-cover"
+        loading="eager"
+      />
       <div className="absolute bottom-0 left-0 w-full h-1/3 bg-gradient-to-t from-black/90 to-transparent"></div>
       <div className="absolute bottom-6 right-6 flex gap-4">
         <Link 

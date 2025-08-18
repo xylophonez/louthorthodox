@@ -16,13 +16,13 @@ const AboutPage = ({ location }) => {
           </p>
 
           <h2 className="text-2xl font-semibold mt-8 mb-4">Saint Maria of Paris</h2>
-          <img src="/maria-full.jpg" alt="Saint Maria of Paris icon"/>
+          <img src="/images/maria_icon.jpg" alt="Saint Maria of Paris icon"/>
           <p className="mb-6">
             [about]
           </p>
 
           <h2 className="text-2xl font-semibold mt-8 mb-4">Saint Aidan of Lindisfarme</h2>
-          <img src="/aiden.jpg" alt="Saint Aidan of Lindisfarme icon"/>
+          <img src="/images/aidan.jpg" alt="Saint Aidan of Lindisfarme icon"/>
           <p className="mb-6">
             [about]
           </p>
