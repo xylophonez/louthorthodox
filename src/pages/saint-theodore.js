@@ -1,4 +1,5 @@
 import * as React from "react"
+import { StaticImage } from "gatsby-plugin-image"
 import Layout from "../components/layout"
 import Seo from "../components/seo"
 
@@ -8,6 +9,22 @@ const SaintTheodorePage = ({ location }) => {
       <div className="max-w-4xl mx-auto py-12 px-4">
         <h1 className="text-4xl font-bold mb-8">Saint Theodore of Crowland</h1>
         <h2 className="text-2xl font-semibold mb-6 text-gray-700">Patron Saint of the Grimsby/Cleethorpes Orthodox Christian Mission</h2>
+        
+        {/* Saint Theodore Image */}
+        <div className="flex justify-center mb-8">
+          <div className="max-w-md">
+            <StaticImage 
+              src="../images/theodore.jpg" 
+              alt="Saint Theodore of Crowland" 
+              className="w-full h-auto rounded-lg shadow-lg"
+              placeholder="blurred"
+              layout="constrained"
+            />
+            <p className="text-center text-sm text-gray-600 mt-2 italic">
+              Saint Theodore of Crowland, Patron Saint of our Mission
+            </p>
+          </div>
+        </div>
         
         <div className="prose prose-lg max-w-none">
           <p className="mb-6">

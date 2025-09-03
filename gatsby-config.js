@@ -144,7 +144,7 @@ module.exports = {
          start_url: `/`,
          background_color: `#ffffff`,
          display: `minimal-ui`,
-         icon: `src/images/maria.jpg`,
+         icon: `src/images/theodore-icon.jpg`,
        },
      },
   ],

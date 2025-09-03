@@ -1,5 +1,6 @@
 import * as React from "react"
 import { Link } from "gatsby"
+import { StaticImage } from "gatsby-plugin-image"
 import { PhoneIcon, Bars3Icon, XMarkIcon } from "@heroicons/react/24/outline"
 import navConfig from "../consts/nav.json"
 
@@ -28,7 +29,15 @@ const Navbar = () => {
         <div className="flex items-center space-x-1">
           {/* Circle-framed logo placeholder */}
           <div className="w-12 h-12 rounded-full bg-white overflow-hidden flex items-center justify-center">
-            <a href="/"><img className="" src="/images/maria.jpg" alt="maria icon"/></a>
+            <Link to="/">
+              <StaticImage 
+                src="../images/theodore-icon.jpg" 
+                alt="theodore icon"
+                className="w-full h-full object-cover"
+                placeholder="blurred"
+                layout="constrained"
+              />
+            </Link>
           </div>
           
           {/* Church Name */}
