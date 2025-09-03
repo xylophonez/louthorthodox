@@ -24,7 +24,7 @@ const Navbar = () => {
 
   return (
     <nav className="bg-[#5D001E] text-white py-4 relative">
-      <div className="max-w-6xl mx-auto px-0 flex items-center justify-between">
+      <div className="max-w-6xl mx-auto px-4 lg:px-6 flex items-center justify-between">
         {/* Logo and Church Name Section */}
         <div className="flex items-center space-x-1">
           {/* Circle-framed logo placeholder */}
