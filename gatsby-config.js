@@ -139,8 +139,8 @@ module.exports = {
      {
        resolve: `gatsby-plugin-manifest`,
        options: {
-         name: `Saint Aidan & Saint Maria's mission, Grimsby`,
-         short_name: `Grimsby Orthodox Community`,
+         name: `Saint Aidan & Saint Maria's mission | Grimsby & Cleethorpes`,
+         short_name: `Grimsby and Cleethorpes Orthodox Community`,
          start_url: `/`,
          background_color: `#ffffff`,
          display: `minimal-ui`,

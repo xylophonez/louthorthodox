@@ -1,6 +1,6 @@
 {
   "siteTitle": {
-    "main": "Saint Aidan & Saint Maria's mission, Grimsby",
+    "main": "Saint Theodore of Crowland mission",
     "sub": "Orthodox Christian community"
   },
   "phoneNumber": "07936 508413",
@@ -10,8 +10,16 @@
       "target": "/about"
     },
     {
+      "text": "Saint Theodore",
+      "target": "/saint-theodore"
+    },
+    {
       "text": "Services",
       "target": "/services"
+    },
+    {
+      "text": "Locations",
+      "target": "/locations"
     },
     {
       "text": "Gallery",

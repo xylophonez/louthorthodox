@@ -23,9 +23,9 @@ const Navbar = () => {
 
   return (
     <nav className="bg-[#5D001E] text-white py-4 relative">
-      <div className="max-w-6xl mx-auto px-4 lg:px-2 flex items-center justify-between">
+      <div className="max-w-6xl mx-auto px-0 flex items-center justify-between">
         {/* Logo and Church Name Section */}
-        <div className="flex items-center space-x-4">
+        <div className="flex items-center space-x-1">
           {/* Circle-framed logo placeholder */}
           <div className="w-12 h-12 rounded-full bg-white overflow-hidden flex items-center justify-center">
             <a href="/"><img className="" src="/images/maria.jpg" alt="maria icon"/></a>
@@ -43,18 +43,22 @@ const Navbar = () => {
         </div>
 
         {/* Vertical Divider - Hidden on Mobile */}
-        <div className="hidden lg:block h-8 w-px bg-white/30 mx-8"></div>
+        <div className="hidden lg:block h-8 w-px bg-white/30 ml-1 mr-2"></div>
 
         {/* Navigation Links - Hidden on Mobile */}
-        <div className="hidden lg:flex items-center gap-6">
+        <div className="hidden lg:flex items-center mr-2">
           {navConfig.links.map((link, index) => (
-            <Link 
-              key={index}
-              to={link.target} 
-              className="text-white hover:text-gray-200 px-3"
-            >
-              {link.text}
-            </Link>
+            <React.Fragment key={index}>
+              <Link 
+                to={link.target} 
+                className="text-white hover:text-gray-200 px-2"
+              >
+                {link.text}
+              </Link>
+              {index < navConfig.links.length - 1 && (
+                <div className="h-4 w-px bg-white/20 mx-2"></div>
+              )}
+            </React.Fragment>
           ))}
         </div>
 

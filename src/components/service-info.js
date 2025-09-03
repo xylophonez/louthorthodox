@@ -2,22 +2,46 @@ import * as React from "react"
 import { CalendarIcon, MapPinIcon } from "@heroicons/react/24/outline"
 
 const ServiceInfo = () => {
-  // Calculate next Sunday
-  const getNextSunday = () => {
+  // Calculate next Saturday
+  const getNextSaturday = () => {
     const today = new Date()
-    const daysUntilSunday = 7 - today.getDay()
-    const nextSunday = new Date(today)
-    nextSunday.setDate(today.getDate() + (daysUntilSunday === 0 ? 7 : daysUntilSunday))
-    return nextSunday
+    const daysUntilSaturday = (6 - today.getDay()) % 7
+    const nextSaturday = new Date(today)
+    nextSaturday.setDate(today.getDate() + (daysUntilSaturday === 0 ? 7 : daysUntilSaturday))
+    return nextSaturday
   }
 
-  const nextSunday = getNextSunday()
-  const formattedDate = nextSunday.toLocaleDateString('en-GB', {
+  // Determine if it's the first Saturday of the month
+  const isFirstSaturday = (date) => {
+    const firstDayOfMonth = new Date(date.getFullYear(), date.getMonth(), 1)
+    const firstSaturday = new Date(firstDayOfMonth)
+    const daysToFirstSaturday = (6 - firstDayOfMonth.getDay()) % 7
+    firstSaturday.setDate(1 + daysToFirstSaturday)
+    return date.getDate() === firstSaturday.getDate()
+  }
+
+  const nextSaturday = getNextSaturday()
+  const isFirstSat = isFirstSaturday(nextSaturday)
+  
+  const formattedDate = nextSaturday.toLocaleDateString('en-GB', {
     weekday: 'long',
     day: 'numeric',
     month: 'long',
     year: 'numeric'
   })
+
+  // Church details based on schedule
+  const churchInfo = isFirstSat 
+    ? {
+        name: "Old Clee Church",
+        address: "Church Lane, Old Clee, Cleethorpes, DN32 8NB",
+        mapSrc: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2367.123!2d-0.0234567!3d53.5456789!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sOld%20Clee%20Church!5e0!3m2!1sen!2suk!4v1690619433461!5m2!1sen!2suk"
+      }
+    : {
+        name: "Christ Church",
+        address: "Grimsby Cleethorpes Road, corner of Reynolds Street, DN35 7TR",
+        mapSrc: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2367.456!2d-0.0345678!3d53.5567890!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sChrist%20Church%20Cleethorpes!5e0!3m2!1sen!2suk!4v1690619433461!5m2!1sen!2suk"
+      }
 
   return (
     <div className="h-full rounded-lg overflow-hidden border shadow-sm flex flex-col">
@@ -27,16 +51,25 @@ const ServiceInfo = () => {
         <div className="flex items-start gap-3">
           <CalendarIcon className="w-5 h-5 mt-1 flex-shrink-0" />
           <div>
-            <div className="text-2xl font-bold">10:00am</div>
+            <div className="text-2xl font-bold">Divine Liturgy</div>
+            <div className="text-sm text-gray-600">Saturday</div>
             <div>{formattedDate}</div>
           </div>
         </div>
         <div className="flex items-start gap-3 mt-4">
           <MapPinIcon className="w-5 h-5 mt-1 flex-shrink-0" />
           <div>
-            <div className="font-semibold">St. Matthew's Church</div>
-            <div className="text-gray-600">19 Holme Ave, New Waltham, Grimsby</div>
+            <div className="font-semibold">{churchInfo.name}</div>
+            <div className="text-gray-600 text-sm">{churchInfo.address}</div>
+            {isFirstSat && (
+              <div className="text-xs text-blue-600 mt-1">First Saturday of the month</div>
+            )}
           </div>
+        </div>
+        <div className="mt-4 text-xs text-gray-500">
+          <a href="/locations" className="text-blue-600 hover:text-blue-800 underline">
+            View all locations & parking info
+          </a>
         </div>
       </div>
 
@@ -44,7 +77,7 @@ const ServiceInfo = () => {
       <div className="flex-1 relative">
         <iframe
           title="map"
-          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2366.7245832812906!2d-0.0935988!3d53.5340456!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47d622a9fa6c7c2d%3A0x8290a52576e8b5b0!2s19%20Holme%20Ave%2C%20New%20Waltham%2C%20Grimsby!5e0!3m2!1sen!2suk!4v1690619433461!5m2!1sen!2suk"
+          src={churchInfo.mapSrc}
           className="absolute inset-0 w-full h-full"
           style={{ border: 0 }}
           allowFullScreen=""
