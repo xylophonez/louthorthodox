@@ -9,7 +9,7 @@ const Layout = ({ location, title, children }) => {
       <footer className="bg-gray-100 py-8 mt-auto">
         <div className="max-w-5xl mx-auto">
           <div className="text-center text-gray-600">
-            <p>Saint Aidan & Saint Maria's Orthodox Christian Mission</p>
+            <p>Saint Theodore's Orthodox Christian Mission</p>
             <p className="mt-2">© {new Date().getFullYear()} All rights reserved</p>
           </div>
         </div>

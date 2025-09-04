@@ -9,12 +9,12 @@
  */
 module.exports = {
   siteMetadata: {
-    title: `Saint Aidan & Saint Maria's Orthodox Christian Mission`,
+    title: `Saint Theodore Orthodox Christian Mission`,
     author: {
-      name: `Saint Aidan & Saint Maria's Orthodox Christian Mission`,
-      summary: `Orthodox Christian community in Grimsby`,
+      name: `Saint Theodore Orthodox Christian Mission`,
+      summary: `Orthodox Christian community in Grimsby and Cleethorpes`,
     },
-    description: `Orthodox Christian community in Grimsby`,
+    description: `Orthodox Christian community in Grimsby and Cleethorpes`,
     siteUrl: `https://grimsbyorthodox.org`,
   },
   plugins: [
@@ -139,7 +139,7 @@ module.exports = {
      {
        resolve: `gatsby-plugin-manifest`,
        options: {
-         name: `Saint Aidan & Saint Maria's mission | Grimsby & Cleethorpes`,
+         name: `Saint Theodore's mission | Grimsby & Cleethorpes`,
          short_name: `Grimsby and Cleethorpes Orthodox Community`,
          start_url: `/`,
          background_color: `#ffffff`,

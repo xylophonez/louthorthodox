@@ -52,7 +52,7 @@ const ServiceInfo = () => {
           <CalendarIcon className="w-5 h-5 mt-1 flex-shrink-0" />
           <div>
             <div className="text-2xl font-bold">Divine Liturgy</div>
-            <div className="text-sm text-gray-600">Saturday</div>
+            <div className="text-sm text-gray-600">Saturday at 9:30am</div>
             <div>{formattedDate}</div>
           </div>
         </div>

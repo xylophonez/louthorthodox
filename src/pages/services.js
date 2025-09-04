@@ -12,7 +12,7 @@ const ServicesPage = ({ location }) => {
           <div className="p-6 border rounded-lg shadow-sm bg-blue-50">
             <h2 className="text-2xl font-semibold mb-4 text-blue-800">Saturday Divine Liturgy</h2>
             <p className="mb-4 text-blue-700 font-medium">
-              We celebrate the Divine Liturgy every Saturday on a rotating schedule between our two church locations:
+              We celebrate the Divine Liturgy every Saturday at 9:30am on a rotating schedule between our two church locations:
             </p>
             
             <div className="space-y-4">
