@@ -1,28 +1,28 @@
 {
   "videos": [
     {
-      "id": "divine-liturgy",
-      "title": "Divine Liturgy - July 2025",
-      "timestamp": "2025-07-23T10:00:00Z",
-      "description": "Full recording of the Divine Liturgy service",
+      "id": "old-clee-tour",
+      "title": "A Walk Around Old Clee Church",
+      "timestamp": "2025-09-06T10:00:00Z",
+      "description": "A tour of the interior of Old Clee",
+      "category": "tours",
+      "filename": "old-clee-tour.mp4"
+    },
+    {
+      "id": "homily-06-09-2025",
+      "title": "Homily (Old Clee, 6th September, 2025)",
+      "timestamp": "2025-09-06T10:01:00Z",
+      "description": "Recording of the homily at the Old Clee service on the 6th of September 2025",
+      "category": "homilies",
+      "filename": "homily-06-09-2025.mp4"
+    },
+    {
+      "id": "concluding-words-06-09-2025",
+      "title": "Concluding words (Old Clee, 6th September, 2025)",
+      "timestamp": "2025-09-06T14:00:00Z",
+      "description": "Recording of concluding words at the Old Clee service on the 6th of September 2025",
       "category": "services",
-      "filename": "divine-liturgy.mp4"
-    },
-    {
-      "id": "feast-holy-prophet-elijah",
-      "title": "Feast of the Holy Prophet Elijah",
-      "timestamp": "2025-07-20T10:00:00Z",
-      "description": "Special service celebrating the Feast of the Holy Prophet Elijah",
-      "category": "feasts",
-      "filename": "feast-holy-prophet-elijah.mp4"
-    },
-    {
-      "id": "church-tour-2025",
-      "title": "Tour of St. Matthew's Church",
-      "timestamp": "2025-07-15T14:00:00Z",
-      "description": "A guided tour of our church building and its icons",
-      "category": "community",
-      "filename": "church-tour-2025.mp4"
+      "filename": "concluding-words-06-09-2025.mp4"
     }
   ]
 }
