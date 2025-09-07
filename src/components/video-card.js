@@ -1,6 +1,7 @@
 import * as React from "react"
 import { Link } from "gatsby"
 import { PlayIcon, CalendarIcon } from "@heroicons/react/24/outline"
+import useImageDimensions from "../hooks/useImageDimensions"
 
 const VideoCard = ({ video }) => {
   const date = new Date(video.timestamp)
@@ -10,16 +11,31 @@ const VideoCard = ({ video }) => {
     year: 'numeric'
   })
 
+  const thumbnailUrl = video.thumbnailFile?.publicURL
+  const { isTall, isLoaded } = useImageDimensions(thumbnailUrl)
+  
+  // Use bg-top for tall images (mobile screenshots), bg-center for wide images
+  const backgroundPosition = isTall ? 'bg-top' : 'bg-center'
+
   return (
     <div className="border rounded-lg overflow-hidden shadow-sm">
       {/* Video Thumbnail/Preview */}
       <div className="relative h-48 bg-gray-100">
-        <video 
-          className="absolute inset-0 w-full h-full object-cover"
-          src={video.file.publicURL}
-          preload="metadata"
-          poster={video.file.publicURL + '#t=0.1'}
-        />
+        {thumbnailUrl ? (
+          <div 
+            className={`absolute inset-0 w-full h-full bg-cover ${backgroundPosition}`}
+            style={{
+              backgroundImage: `url(${thumbnailUrl})`
+            }}
+          />
+        ) : (
+          <video 
+            className="absolute inset-0 w-full h-full object-cover"
+            src={video.file.publicURL}
+            preload="metadata"
+            poster={video.file.publicURL + '#t=0.1'}
+          />
+        )}
         <div className="absolute inset-0 flex items-center justify-center bg-black/20 hover:bg-black/40 transition-colors">
           <PlayIcon className="w-12 h-12 text-white" />
         </div>

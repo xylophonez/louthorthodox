@@ -3,6 +3,70 @@ import { graphql, Link } from "gatsby"
 import Layout from "../components/layout"
 import Seo from "../components/seo"
 import { CalendarIcon } from "@heroicons/react/24/outline"
+import useImageDimensions from "../hooks/useImageDimensions"
+
+const VideoThumbnailCard = ({ video, formattedDate }) => {
+  const thumbnailUrl = video.thumbnailFile?.publicURL
+  const { isTall, isLoaded } = useImageDimensions(thumbnailUrl)
+  
+  // Use bg-top for tall images (mobile screenshots), bg-center for wide images
+  const backgroundPosition = isTall ? 'bg-top' : 'bg-center'
+
+  return (
+    <div className="flex flex-col bg-white rounded-lg overflow-hidden border shadow-sm">
+      {/* Video Preview */}
+      <Link to={`/videos/${video.id}`} className="relative block">
+        <div className="aspect-w-16 aspect-h-9">
+          <div 
+            className={`w-full h-full bg-cover bg-gray-100 ${backgroundPosition}`}
+            style={{
+              backgroundImage: thumbnailUrl ? `url(${thumbnailUrl})` : 'none'
+            }}
+          >
+            {!thumbnailUrl && (
+              <div className="w-full h-full flex items-center justify-center">
+                <div className="text-center">
+                  <div className="text-gray-500 text-sm mb-1">{video.category}</div>
+                  <div className="text-gray-700 font-medium px-4 line-clamp-2">{video.title}</div>
+                </div>
+              </div>
+            )}
+          </div>
+          <div className="absolute inset-0 bg-black/0 hover:bg-black/10 transition-colors" />
+        </div>
+      </Link>
+
+      {/* Video Info */}
+      <div className="p-6">
+        <Link 
+          to={`/videos/${video.id}`}
+          className="inline-block hover:text-blue-600"
+        >
+          <h2 className="text-2xl font-semibold mb-3">{video.title}</h2>
+        </Link>
+        
+        <div className="flex items-center text-gray-600 mb-4">
+          <CalendarIcon className="w-5 h-5 mr-2" />
+          {formattedDate}
+        </div>
+
+        <p className="text-gray-600 mb-4">{video.description}</p>
+
+        <div className="flex items-center justify-between">
+          <span className="inline-block bg-gray-100 rounded-full px-4 py-2 text-sm font-semibold text-gray-700">
+            {video.category.charAt(0).toUpperCase() + video.category.slice(1)}
+          </span>
+          <Link 
+            to={`/videos/${video.id}`}
+            className="text-blue-600 hover:text-blue-800 font-medium"
+          >
+            Watch video →
+          </Link>
+        </div>
+      </div>
+    </div>
+  )
+}
 
 const VideosPage = ({ data, location }) => {
   const videos = data.allVideosJson.nodes[0].videos
@@ -51,58 +115,7 @@ const VideosPage = ({ data, location }) => {
             })
 
             return (
-              <div key={video.id} className="flex flex-col bg-white rounded-lg overflow-hidden border shadow-sm">
-                {/* Video Preview */}
-                <Link to={`/videos/${video.id}`} className="relative block">
-                  <div className="aspect-w-16 aspect-h-9">
-                    <div 
-                      className="w-full h-full bg-cover bg-center bg-gray-100"
-                      style={{
-                        backgroundImage: video.thumbnailFile ? `url(${video.thumbnailFile.publicURL})` : 'none'
-                      }}
-                    >
-                      {!video.thumbnailFile && (
-                        <div className="w-full h-full flex items-center justify-center">
-                          <div className="text-center">
-                            <div className="text-gray-500 text-sm mb-1">{video.category}</div>
-                            <div className="text-gray-700 font-medium px-4 line-clamp-2">{video.title}</div>
-                          </div>
-                        </div>
-                      )}
-                    </div>
-                    <div className="absolute inset-0 bg-black/0 hover:bg-black/10 transition-colors" />
-                  </div>
-                </Link>
-
-                {/* Video Info */}
-                <div className="p-6">
-                  <Link 
-                    to={`/videos/${video.id}`}
-                    className="inline-block hover:text-blue-600"
-                  >
-                    <h2 className="text-2xl font-semibold mb-3">{video.title}</h2>
-                  </Link>
-                  
-                  <div className="flex items-center text-gray-600 mb-4">
-                    <CalendarIcon className="w-5 h-5 mr-2" />
-                    {formattedDate}
-                  </div>
-
-                  <p className="text-gray-600 mb-4">{video.description}</p>
-
-                  <div className="flex items-center justify-between">
-                    <span className="inline-block bg-gray-100 rounded-full px-4 py-2 text-sm font-semibold text-gray-700">
-                      {video.category.charAt(0).toUpperCase() + video.category.slice(1)}
-                    </span>
-                    <Link 
-                      to={`/videos/${video.id}`}
-                      className="text-blue-600 hover:text-blue-800 font-medium"
-                    >
-                      Watch video →
-                    </Link>
-                  </div>
-                </div>
-              </div>
+              <VideoThumbnailCard key={video.id} video={video} formattedDate={formattedDate} />
             )
           })}
         </div>

@@ -5,7 +5,7 @@ import Seo from "../components/seo"
 import { CalendarIcon } from "@heroicons/react/24/outline"
 
 const VideoPage = ({ data, location, pageContext: { id } }) => {
-  const video = data.videosJson.videos[0]
+  const video = data.videosJson.videos.find(v => v.id === id)
   const date = new Date(video.timestamp)
   const formattedDate = date.toLocaleDateString('en-GB', {
     day: 'numeric',
@@ -65,8 +65,8 @@ const VideoPage = ({ data, location, pageContext: { id } }) => {
 
 export default VideoPage
 
-export const Head = ({ data }) => {
-  const video = data.videosJson.videos[0]
+export const Head = ({ data, pageContext: { id } }) => {
+  const video = data.videosJson.videos.find(v => v.id === id)
   return <Seo title={video.title} />
 }
 
