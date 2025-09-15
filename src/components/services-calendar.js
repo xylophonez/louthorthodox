@@ -61,6 +61,16 @@ const ServicesCalendar = () => {
     setCurrentDate(new Date(currentDate.getFullYear(), currentDate.getMonth() + 1))
   }
 
+  // Get all service days for the current month
+  const getServiceDays = () => {
+    return dates.filter(date => isSaturday(date) || findException(date))
+      .map(date => ({
+        date,
+        service: getServiceDetails(date)
+      }))
+      .sort((a, b) => a.date - b.date)
+  }
+
   return (
     <div className="mb-8">
       <div className="flex items-center justify-between mb-4">
@@ -84,7 +94,8 @@ const ServicesCalendar = () => {
         </div>
       </div>
 
-      <div className="grid grid-cols-7 gap-2">
+      {/* Desktop Calendar View */}
+      <div className="hidden md:grid grid-cols-7 gap-2">
         {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map(day => (
           <div key={day} className="text-center font-medium p-2 bg-gray-50">
             {day}
@@ -116,6 +127,38 @@ const ServicesCalendar = () => {
                   <div className="text-xs">{service.location}</div>
                 </div>
               )}
+            </div>
+          )
+        })}
+      </div>
+
+      {/* Mobile List View */}
+      <div className="md:hidden space-y-4">
+        {getServiceDays().map(({ date, service }) => {
+          const isToday = date.toDateString() === new Date().toDateString()
+          
+          return (
+            <div
+              key={date.toISOString()}
+              className={`p-4 border rounded ${
+                service?.isException ? 'bg-purple-50' : 'bg-blue-50'
+              } ${isToday ? 'border-blue-500' : 'border-gray-200'}`}
+            >
+              <div className="font-medium">
+                {date.toLocaleDateString('en-GB', {
+                  weekday: 'long',
+                  day: 'numeric',
+                  month: 'long'
+                })}
+              </div>
+              <div className={`mt-2 ${service.isException ? 'text-purple-700' : 'text-blue-700'}`}>
+                <div className="font-medium">{service.title}</div>
+                <div>{service.time}</div>
+                <div className="text-sm">{service.location}</div>
+                {service.isException && (
+                  <div className="text-sm text-purple-600 mt-1 italic">{findException(date)?.description}</div>
+                )}
+              </div>
             </div>
           )
         })}
