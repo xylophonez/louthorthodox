@@ -1,5 +1,6 @@
 import * as React from "react"
 import { CalendarIcon, MapPinIcon } from "@heroicons/react/24/outline"
+import serviceExceptions from "../data/service-exceptions.json"
 
 const ServiceInfo = () => {
   // Calculate next Saturday
@@ -20,8 +21,15 @@ const ServiceInfo = () => {
     return date.getDate() === firstSaturday.getDate()
   }
 
+  // Check for service exceptions
+  const findException = (date) => {
+    const dateStr = date.toISOString().split('T')[0]
+    return serviceExceptions.exceptions.find(ex => ex.date === dateStr)
+  }
+
   const nextSaturday = getNextSaturday()
   const isFirstSat = isFirstSaturday(nextSaturday)
+  const exception = findException(nextSaturday)
   
   const formattedDate = nextSaturday.toLocaleDateString('en-GB', {
     weekday: 'long',
@@ -30,32 +38,43 @@ const ServiceInfo = () => {
     year: 'numeric'
   })
 
-  // Church details based on schedule
-  const churchInfo = isFirstSat 
+  // Church details based on schedule or exception
+  const churchInfo = exception
     ? {
-        name: "Old Clee Church",
-        address: "Church Lane, Old Clee, Cleethorpes, DN32 8NB",
-        mapSrc: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2367.123!2d-0.0234567!3d53.5456789!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sOld%20Clee%20Church!5e0!3m2!1sen!2suk!4v1690619433461!5m2!1sen!2suk"
+        name: exception.location,
+        address: exception.address,
+        mapSrc: exception.mapSrc
       }
-    : {
-        name: "Christ Church",
-        address: "Grimsby Cleethorpes Road, corner of Reynolds Street, DN35 7TR",
-        mapSrc: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2367.456!2d-0.0345678!3d53.5567890!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sChrist%20Church%20Cleethorpes!5e0!3m2!1sen!2suk!4v1690619433461!5m2!1sen!2suk"
-      }
+    : isFirstSat 
+      ? {
+          name: "Old Clee Church",
+          address: "Church Lane, Old Clee, Cleethorpes, DN32 8NB",
+          mapSrc: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2367.123!2d-0.0234567!3d53.5456789!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sOld%20Clee%20Church!5e0!3m2!1sen!2suk!4v1690619433461!5m2!1sen!2suk"
+        }
+      : {
+          name: "Christ Church",
+          address: "Grimsby Cleethorpes Road, corner of Reynolds Street, DN35 7TR",
+          mapSrc: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2367.456!2d-0.0345678!3d53.5567890!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sChrist%20Church%20Cleethorpes!5e0!3m2!1sen!2suk!4v1690619433461!5m2!1sen!2suk"
+        }
 
   return (
     <div className="h-full rounded-lg overflow-hidden border shadow-sm flex flex-col">
       {/* Service Time Section */}
       <div className="p-6 bg-white">
         <h2 className="text-xl font-semibold mb-4 border-b pb-2">Next service</h2>
-        <div className="flex items-start gap-3">
-          <CalendarIcon className="w-5 h-5 mt-1 flex-shrink-0" />
-          <div>
-            <div className="text-2xl font-bold">Divine Liturgy</div>
-            <div className="text-sm text-gray-600">Saturday at 9:30am</div>
-            <div>{formattedDate}</div>
+          <div className="flex items-start gap-3">
+            <CalendarIcon className="w-5 h-5 mt-1 flex-shrink-0" />
+            <div>
+              <div className="text-2xl font-bold">{exception ? exception.title : "Divine Liturgy"}</div>
+              <div className="text-sm text-gray-600">
+                {exception ? `Saturday at ${exception.time}` : "Saturday at 9:30am"}
+              </div>
+              <div>{formattedDate}</div>
+              {exception && (
+                <div className="text-sm text-blue-600 mt-1">{exception.description}</div>
+              )}
+            </div>
           </div>
-        </div>
         <div className="flex items-start gap-3 mt-4">
           <MapPinIcon className="w-5 h-5 mt-1 flex-shrink-0" />
           <div>
