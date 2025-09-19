@@ -90,7 +90,6 @@ const ServicesPage = ({ location }) => {
             </p>
             <ul className="list-disc list-inside space-y-2 text-gray-700 mb-4">
               <li>Weekly Divine Liturgy (Saturdays)</li>
-              <li>Vespers</li>
               <li>Catechesis (instruction classes)</li>
               <li>Confession for Orthodox Christians</li>
             </ul>

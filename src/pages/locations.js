@@ -15,7 +15,7 @@ const LocationsPage = ({ location }) => {
             
             <div className="mb-6">
               <img 
-                src="/images/old-clee-church.jpg" 
+                src="/images/old-clee.jpg" 
                 alt="Old Clee Church exterior" 
                 className="w-full max-w-2xl rounded-lg shadow-md"
                 onError={(e) => {e.target.style.display = 'none'}}
@@ -91,7 +91,7 @@ const LocationsPage = ({ location }) => {
         <div className="mt-12 p-6 bg-gray-50 rounded-lg">
           <h2 className="text-2xl font-semibold mb-4">Service Information</h2>
           <p className="text-gray-700 mb-4">
-            Our services now include a weekly Divine Liturgy, vespers, catechesis and confession for Orthodox Christians in the Grimsby/Cleethorpes areas.
+            Our services now include a weekly Divine Liturgy, catechesis and confession for Orthodox Christians in the Grimsby/Cleethorpes areas.
           </p>
           <p className="text-gray-700">
             We are grateful to the Reverend Lynne Smith, the vicar of Old Clee Church and Christ Church, and the Church of England bishop for Lincoln, for their kindness in allowing us to use these beautiful church buildings for our worship.
