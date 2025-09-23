@@ -5,22 +5,24 @@ import { GatsbyImage } from "gatsby-plugin-image"
 import Layout from "../components/layout"
 import Seo from "../components/seo"
 
+const stripTags = (html = "") => html.replace(/<[^>]*>/g, "")
+
+const getExcerpt = (htmlContent = "") => {
+  // Browser path: use DOMParser if available
+  if (typeof window !== "undefined" && typeof window.DOMParser !== "undefined") {
+    const parser = new DOMParser()
+    const doc = parser.parseFromString(htmlContent, "text/html")
+    const text = doc.body.textContent || ""
+    return text.length > 300 ? text.slice(0, 300) + "..." : text
+  }
+  // SSR/Node path: strip tags with a regex fallback
+  const text = stripTags(htmlContent)
+  return text.length > 300 ? text.slice(0, 300) + "..." : text
+}
+
 const BlogIndex = ({ data, location }) => {
   const siteTitle = data.site.siteMetadata?.title || `Title`
   const posts = data.allMarkdownRemark.nodes
-
-  // Function to safely extract the first 300 characters from HTML
-  const getExcerpt = (htmlContent) => {
-    // Create a temporary DOM element to parse the HTML content
-    const parser = new DOMParser()
-    const doc = parser.parseFromString(htmlContent, "text/html")
-    
-    // Extract the plain text content from the parsed HTML
-    const text = doc.body.textContent || ""
-    
-    // Return the first 300 characters, with "..." if it's longer
-    return text.length > 300 ? text.slice(0, 300) + "..." : text
-  }
 
   if (posts.length === 0) {
     return (
@@ -35,15 +37,15 @@ const BlogIndex = ({ data, location }) => {
       <div className="space-y-8">
         {posts.map(post => {
           const title = post.frontmatter.title || post.fields.slug
-          const excerpt = post.html ? getExcerpt(post.html) : post.excerpt
+          // Prefer Gatsby's built-in plain-text excerpt; fall back to parsing html
+          const excerpt =
+            (post.excerpt && post.excerpt.trim().length > 0)
+              ? post.excerpt
+              : getExcerpt(post.html || "")
 
           return (
             <div key={post.fields.slug} className="bg-white p-6 rounded-lg shadow-sm">
-              <article
-                className="post-list-item"
-                itemScope
-                itemType="http://schema.org/Article"
-              >
+              <article className="post-list-item" itemScope itemType="http://schema.org/Article">
                 <header className="mb-6">
                   {post.frontmatter.banner?.childImageSharp?.gatsbyImageData && (
                     <div className="banner-image mb-4">
@@ -61,13 +63,10 @@ const BlogIndex = ({ data, location }) => {
                   <p className="text-sm text-gray-500">{post.frontmatter.date}</p>
                 </header>
                 <section>
-                  <p
-                    className="text-gray-700 mb-3"
-                    dangerouslySetInnerHTML={{
-                      __html: excerpt,
-                    }}
-                    itemProp="description"
-                  />
+                  {/* Excerpt is plain text: no need for dangerouslySetInnerHTML */}
+                  <p className="text-gray-700 mb-3" itemProp="description">
+                    {excerpt}
+                  </p>
                 </section>
                 <Link className="text-blue-500 underline" to={post.fields.slug}>Read more</Link>
               </article>
@@ -93,9 +92,7 @@ export const pageQuery = graphql`
     allMarkdownRemark(sort: { frontmatter: { date: DESC } }) {
       nodes {
         excerpt
-        fields {
-          slug
-        }
+        fields { slug }
         frontmatter {
           date(formatString: "MMMM DD, YYYY")
           title
@@ -111,8 +108,7 @@ export const pageQuery = graphql`
             }
           }
         }
-        html       
-        rawMarkdownBody
+        html
       }
     }
   }
