@@ -19,7 +19,7 @@ const ContactPage = ({ location }) => {
                 <PhoneIcon className="w-6 h-6 text-[#5D001E]" />
                 <div>
                   <h3 className="font-medium">Phone</h3>
-                  <p className="text-gray-600">07936 508413</p>
+                  <p className="text-gray-600">07729 659181</p>
                 </div>
               </div>
 
