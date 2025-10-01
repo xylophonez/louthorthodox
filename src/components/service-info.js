@@ -27,9 +27,30 @@ const ServiceInfo = () => {
     return serviceExceptions.exceptions.find(ex => ex.date === dateStr)
   }
 
-  const nextSaturday = getNextSaturday()
+  // Find the next non-cancelled Saturday
+  const getNextNonCancelledSaturday = () => {
+    let saturday = getNextSaturday()
+    let attempts = 0
+    const maxAttempts = 10 // Prevent infinite loop
+    
+    while (attempts < maxAttempts) {
+      const exception = findException(saturday)
+      if (!exception || exception.type !== 'cancelled') {
+        return { date: saturday, exception }
+      }
+      
+      // Move to next Saturday
+      saturday = new Date(saturday)
+      saturday.setDate(saturday.getDate() + 7)
+      attempts++
+    }
+    
+    // Fallback to next Saturday if we can't find a non-cancelled one
+    return { date: getNextSaturday(), exception: null }
+  }
+
+  const { date: nextSaturday, exception } = getNextNonCancelledSaturday()
   const isFirstSat = isFirstSaturday(nextSaturday)
-  const exception = findException(nextSaturday)
   
   const formattedDate = nextSaturday.toLocaleDateString('en-GB', {
     weekday: 'long',

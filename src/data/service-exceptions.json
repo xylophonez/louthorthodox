@@ -9,6 +9,12 @@
       "address": "Hibaldstow, Brigg DN20 9RA",
       "description": "Annual pilgrimage",
       "mapSrc": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2367.789!2d-0.4912345!3d53.5123456!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sSt+Hybalds+Church!5e0!3m2!1sen!2suk!4v1690619433461!5m2!1sen!2suk"
+    },
+    {
+      "date": "2025-10-04",
+      "type": "cancelled",
+      "title": "Service Cancelled",
+      "description": "No service on this date"
     }
   ]
 }

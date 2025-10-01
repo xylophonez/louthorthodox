@@ -35,6 +35,11 @@ const ServicesCalendar = () => {
     
     const exception = findException(date)
     if (exception) {
+      // Skip cancelled services - return null so they don't appear
+      if (exception.type === 'cancelled') {
+        return null
+      }
+      
       return {
         title: exception.title,
         time: exception.time,
@@ -63,7 +68,10 @@ const ServicesCalendar = () => {
 
   // Get all service days for the current month
   const getServiceDays = () => {
-    return dates.filter(date => isSaturday(date) || findException(date))
+    return dates.filter(date => {
+        const service = getServiceDetails(date)
+        return service !== null // Only include dates that have actual services
+      })
       .map(date => ({
         date,
         service: getServiceDetails(date)
