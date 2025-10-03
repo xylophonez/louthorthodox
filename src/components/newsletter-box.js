@@ -46,10 +46,13 @@ const NewsletterBox = () => {
             to={post.fields.slug}
             className="block hover:bg-gray-50 -mx-2 px-2 py-1 rounded-md"
           >
-            <GatsbyImage
-              image={post.frontmatter.banner.childImageSharp.gatsbyImageData}
-              alt={post.frontmatter.title}
-            />
+            {post.frontmatter.banner && post.frontmatter.banner.childImageSharp && (
+              <GatsbyImage
+                image={post.frontmatter.banner.childImageSharp.gatsbyImageData}
+                alt={post.frontmatter.title}
+                className="mb-2"
+              />
+            )}
             <div className="text-xl text-gray-600">{post.frontmatter.title}</div>
           </Link>
         ))}
