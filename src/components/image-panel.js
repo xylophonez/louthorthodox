@@ -5,8 +5,8 @@ const ImagePanel = () => {
   return (
     <div className="relative h-[400px] rounded-lg overflow-hidden">
       <img
-        src="/images/church.jpg"
-        alt="Church exterior"
+        src="/images/service.jpg"
+        alt="Church interior"
         className="absolute inset-0 w-full h-full object-cover"
         loading="eager"
       />
