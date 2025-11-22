@@ -1,138 +1,109 @@
 import * as React from "react"
-import serviceExceptions from "../data/service-exceptions.json"
+import { services } from "../data/services"
 
 const ServicesCalendar = () => {
   const [currentDate, setCurrentDate] = React.useState(new Date())
 
-  // Get first day of month and number of days in month
-  const firstDayOfMonth = new Date(currentDate.getFullYear(), currentDate.getMonth(), 1)
-  const daysInMonth = new Date(currentDate.getFullYear(), currentDate.getMonth() + 1, 0).getDate()
-  
-  // Get array of dates for the month
-  const dates = Array.from({ length: daysInMonth }, (_, i) => new Date(currentDate.getFullYear(), currentDate.getMonth(), i + 1))
+  // Monday-start index: 0 = Mon, 6 = Sun
+  const getMondayStartDay = (date) => (date.getDay() + 6) % 7
 
-  // Check if a date is a Saturday
-  const isSaturday = (date) => date.getDay() === 6
+  // Basic month data
+  const year = currentDate.getFullYear()
+  const month = currentDate.getMonth()
+  const firstDay = new Date(year, month, 1)
+  const daysInMonth = new Date(year, month + 1, 0).getDate()
 
-  // Check if it's the first Saturday of the month
-  const isFirstSaturday = (date) => {
-    const firstDayOfMonth = new Date(date.getFullYear(), date.getMonth(), 1)
-    const firstSaturday = new Date(firstDayOfMonth)
-    const daysToFirstSaturday = (6 - firstDayOfMonth.getDay()) % 7
-    firstSaturday.setDate(1 + daysToFirstSaturday)
-    return date.getDate() === firstSaturday.getDate()
-  }
+  // Build array of dates in the visible month
+  const dates = Array.from({ length: daysInMonth }, (_, i) => {
+    return new Date(year, month, i + 1)
+  })
 
-  // Find exception for a date
-  const findException = (date) => {
-    const dateStr = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`
-    return serviceExceptions.exceptions.find(ex => ex.date === dateStr)
-  }
+  // Convert services to a map for fast lookup
+  const serviceMap = Object.fromEntries(
+    services.map((s) => [s.date, s])
+  )
 
-  // Get service details for a date
-  const getServiceDetails = (date) => {
-    if (!isSaturday(date)) return null
-    
-    const exception = findException(date)
-    if (exception) {
-      // Skip cancelled services - return null so they don't appear
-      if (exception.type === 'cancelled') {
-        return null
-      }
-      
-      return {
-        title: exception.title,
-        time: exception.time,
-        location: exception.location,
-        isException: true
-      }
-    }
-
-    return {
-      title: "Divine Liturgy",
-      time: "9:30",
-      location: isFirstSaturday(date) ? "Old Clee Church" : "Christ Church",
-      isException: false
-    }
-  }
-
-  // Get previous month
   const previousMonth = () => {
-    setCurrentDate(new Date(currentDate.getFullYear(), currentDate.getMonth() - 1))
+    setCurrentDate(new Date(year, month - 1))
   }
 
-  // Get next month
   const nextMonth = () => {
-    setCurrentDate(new Date(currentDate.getFullYear(), currentDate.getMonth() + 1))
-  }
-
-  // Get all service days for the current month
-  const getServiceDays = () => {
-    return dates.filter(date => {
-        const service = getServiceDetails(date)
-        return service !== null // Only include dates that have actual services
-      })
-      .map(date => ({
-        date,
-        service: getServiceDetails(date)
-      }))
-      .sort((a, b) => a.date - b.date)
+    setCurrentDate(new Date(year, month + 1))
   }
 
   return (
     <div className="mb-8">
+      {/* Header */}
       <div className="flex items-center justify-between mb-4">
         <h2 className="text-2xl font-semibold">Service Calendar</h2>
+
         <div className="flex gap-2">
           <button
             onClick={previousMonth}
-            className="px-3 py-1 text-sm bg-gray-100 hover:bg-gray-200 rounded"
+            className="px-3 py-1 text-sm bg-gray-100 rounded"
           >
             Previous
           </button>
+
           <div className="font-medium">
-            {currentDate.toLocaleString('default', { month: 'long', year: 'numeric' })}
+            {currentDate.toLocaleString("default", {
+              month: "long",
+              year: "numeric",
+            })}
           </div>
+
           <button
             onClick={nextMonth}
-            className="px-3 py-1 text-sm bg-gray-100 hover:bg-gray-200 rounded"
+            className="px-3 py-1 text-sm bg-gray-100 rounded"
           >
             Next
           </button>
         </div>
       </div>
 
-      {/* Desktop Calendar View */}
+      {/* Desktop Calendar */}
       <div className="hidden md:grid grid-cols-7 gap-2">
-        {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map(day => (
+        {["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((day) => (
           <div key={day} className="text-center font-medium p-2 bg-gray-50">
             {day}
           </div>
         ))}
-        
-        {/* Empty cells for days before the first of the month */}
-        {Array.from({ length: firstDayOfMonth.getDay() }).map((_, index) => (
-          <div key={`empty-${index}`} className="p-2" />
+
+        {/* Empty cells before the first Monday-aligned day */}
+        {Array.from({ length: getMondayStartDay(firstDay) }).map((_, i) => (
+          <div key={`empty-${i}`} className="p-2" />
         ))}
 
-        {/* Calendar days */}
-        {dates.map(date => {
-          const service = getServiceDetails(date)
-          const isToday = date.toDateString() === new Date().toDateString()
-          
+        {/* Days */}
+        {dates.map((date) => {
+          const dateKey = date.toISOString().split("T")[0]
+          const service = serviceMap[dateKey] || null
+          const cancelled = service?.type === "cancelled"
+
           return (
             <div
-              key={date.toISOString()}
+              key={dateKey}
               className={`p-2 border rounded min-h-[100px] ${
-                service?.isException ? 'bg-purple-50' : isSaturday(date) ? 'bg-blue-50' : ''
-              } ${isToday ? 'border-blue-500' : 'border-gray-200'}`}
+                service
+                  ? cancelled
+                    ? "bg-red-50 border-red-300"
+                    : "bg-blue-50 border-blue-300"
+                  : "bg-white"
+              }`}
             >
               <div className="font-medium">{date.getDate()}</div>
-              {service && (
-                <div className={`mt-1 text-sm ${service.isException ? 'text-purple-700' : 'text-blue-700'}`}>
+
+              {service && !cancelled && (
+                <div className="mt-1 text-sm text-blue-700">
                   <div className="font-medium">{service.title}</div>
                   <div>{service.time}</div>
                   <div className="text-xs">{service.location}</div>
+                </div>
+              )}
+
+              {cancelled && (
+                <div className="mt-1 text-sm text-red-700 font-medium">
+                  Cancelled
                 </div>
               )}
             </div>
@@ -140,36 +111,53 @@ const ServicesCalendar = () => {
         })}
       </div>
 
-      {/* Mobile List View */}
+      {/* Mobile list */}
       <div className="md:hidden space-y-4">
-        {getServiceDays().map(({ date, service }) => {
-          const isToday = date.toDateString() === new Date().toDateString()
-          
-          return (
-            <div
-              key={date.toISOString()}
-              className={`p-4 border rounded ${
-                service?.isException ? 'bg-purple-50' : 'bg-blue-50'
-              } ${isToday ? 'border-blue-500' : 'border-gray-200'}`}
-            >
-              <div className="font-medium">
-                {date.toLocaleDateString('en-GB', {
-                  weekday: 'long',
-                  day: 'numeric',
-                  month: 'long'
-                })}
-              </div>
-              <div className={`mt-2 ${service.isException ? 'text-purple-700' : 'text-blue-700'}`}>
-                <div className="font-medium">{service.title}</div>
-                <div>{service.time}</div>
-                <div className="text-sm">{service.location}</div>
-                {service.isException && (
-                  <div className="text-sm text-purple-600 mt-1 italic">{findException(date)?.description}</div>
+        {services
+          .filter((s) => {
+            const d = new Date(s.date)
+            return (
+              d.getFullYear() === year &&
+              d.getMonth() === month
+            )
+          })
+          .map((s) => {
+            const dateObj = new Date(s.date)
+            const cancelled = s.type === "cancelled"
+
+            return (
+              <div
+                key={s.date}
+                className={`p-4 border rounded ${
+                  cancelled
+                    ? "bg-red-50 border-red-300"
+                    : "bg-blue-50 border-blue-300"
+                }`}
+              >
+                <div className="font-medium">
+                  {dateObj.toLocaleDateString("en-GB", {
+                    weekday: "long",
+                    day: "numeric",
+                    month: "long",
+                  })}
+                </div>
+
+                {!cancelled && (
+                  <div className="mt-2 text-blue-700">
+                    <div className="font-medium">{s.title}</div>
+                    <div>{s.time}</div>
+                    <div className="text-sm">{s.location}</div>
+                  </div>
+                )}
+
+                {cancelled && (
+                  <div className="mt-2 text-red-700 font-medium">
+                    Cancelled
+                  </div>
                 )}
               </div>
-            </div>
-          )
-        })}
+            )
+          })}
       </div>
     </div>
   )

@@ -2,7 +2,7 @@ import * as React from "react"
 import Layout from "../components/layout"
 import Seo from "../components/seo"
 import ImagePanel from "../components/image-panel"
-import ServiceInfo from "../components/service-info"
+import ServiceInfo from "../components/ServiceInfo"
 import NewsletterBox from "../components/newsletter-box"
 import VideoHomilies from "../components/video-homilies"
 
