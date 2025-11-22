@@ -1,53 +1,5 @@
 {
   "galleries": [
-    {
-      "id": "hibaldstow-2025",
-      "title": "Pilgrimage to St. Hybald's, September 2025",
-      "description": "The 2025 pilgrimage to the historic St. Hybald's Church in Hibaldstow, Lincolnshire.",
-      "timestamp": "2025-09-24T09:26:00Z",
-      "category": "pilgrimage",
-      "images": [
-        {
-          "filename": "exterior.jpg",
-          "caption": "The exterior of St. Hybald's Church",
-          "order": 1
-        },
-        {
-          "filename": "glass.jpg",
-          "caption": "Stained glass windows inside St. Hybald's.",
-          "order": 2
-        },
-        {
-          "filename": "inscription.jpg",
-          "caption": "Inscription on the church exterior",
-          "order": 3
-        },
-        {
-          "filename": "interior1.jpg",
-          "caption": "During the Divine Liturgy",
-          "order": 4
-        },
-        {
-          "filename": "interior2.jpg",
-          "caption": "During the Divine Liturgy",
-          "order": 5
-        },
-        {
-          "filename": "interior3.jpg",
-          "caption": "During the Divine Liturgy",
-          "order": 6
-        },
-        {
-          "filename": "interior4.jpg",
-          "caption": "During the Divine Liturgy",
-          "order": 7
-        },
-        {
-          "filename": "interior5.jpg",
-          "caption": "During the Divine Liturgy", 
-          "order": 8
-        }
-      ]
-    }
+   
   ]
 }

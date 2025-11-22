@@ -24,15 +24,15 @@ const Navbar = () => {
 
   return (
     <nav className="bg-[#5D001E] text-white py-4 relative">
-      <div className="max-w-6xl mx-auto px-4 lg:px-6 flex items-center justify-between">
+      <div className="max-w-7xl mx-auto px-4 flex items-center justify-between">
         {/* Logo and Church Name Section */}
         <div className="flex items-center space-x-1">
           {/* Circle-framed logo placeholder */}
           <div className="w-12 h-12 rounded-full bg-white overflow-hidden flex items-center justify-center">
             <Link to="/">
               <StaticImage 
-                src="../images/theodore-icon.jpg" 
-                alt="theodore icon"
+                src="../images/icon.jpg" 
+                alt="aethelheard icon"
                 className="w-full h-full object-cover"
                 placeholder="blurred"
                 layout="constrained"

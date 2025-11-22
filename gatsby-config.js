@@ -9,13 +9,13 @@
  */
 module.exports = {
   siteMetadata: {
-    title: `Saint Theodore Orthodox Christian Mission`,
+    title: `St Aethelheard's Orthodox Church, Louth`,
     author: {
-      name: `Saint Theodore Orthodox Christian Mission`,
-      summary: `Orthodox Christian community in Grimsby and Cleethorpes`,
+      name: `St Aethelheard's Orthodox Church, Louth`,
+      summary: `Orthodox Christian church in Louth, Lincolnshire`,
     },
-    description: `Orthodox Christian community in Grimsby and Cleethorpes`,
-    siteUrl: `https://grimsbyorthodox.org`,
+    description: `Orthodox Christian church in Louth, Lincolnshire`,
+    siteUrl: `https://louthorthodox.uk`,
   },
   plugins: [
     `gatsby-plugin-postcss`,
@@ -131,7 +131,7 @@ module.exports = {
               }
             }`,
             output: "/rss.xml",
-            title: "Gatsby Starter Blog RSS Feed",
+            title: "St. Aethelheard's Orthodox Christian church",
           },
         ],
       },
@@ -139,12 +139,12 @@ module.exports = {
      {
        resolve: `gatsby-plugin-manifest`,
        options: {
-         name: `Saint Theodore's mission | Grimsby & Cleethorpes`,
-         short_name: `Grimsby and Cleethorpes Orthodox Community`,
+         name: `St. Aethelheard's Orthodox Christian church | Louth`,
+         short_name: `St. Aethelheard's Orthodox Christian church`,
          start_url: `/`,
          background_color: `#ffffff`,
          display: `minimal-ui`,
-         icon: `src/images/theodore-icon.jpg`,
+         icon: `src/images/icon.jpg`,
        },
      },
   ],

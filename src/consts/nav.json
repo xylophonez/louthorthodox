@@ -19,13 +19,8 @@
     },
    
     {
-      "text": "Blog",
+      "text": "Newsletters",
       "target": "/blog"
-    },
-
-    {
-      "text": "Gallery",
-      "target": "/gallery"
     },
    
     {
