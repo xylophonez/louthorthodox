@@ -1,28 +1,5 @@
 {
   "videos": [
-    {
-      "id": "old-clee-tour",
-      "title": "A Walk Around Old Clee Church",
-      "timestamp": "2025-09-06T10:00:00Z",
-      "description": "A tour of the interior of Old Clee",
-      "category": "tours",
-      "filename": "old-clee-tour.mp4"
-    },
-    {
-      "id": "homily-06-09-2025",
-      "title": "Homily (Old Clee, 6th September, 2025)",
-      "timestamp": "2025-09-06T10:01:00Z",
-      "description": "Recording of the homily at the Old Clee service on the 6th of September 2025",
-      "category": "homilies",
-      "filename": "homily-06-09-2025.mp4"
-    },
-    {
-      "id": "concluding-words-06-09-2025",
-      "title": "Concluding words (Old Clee, 6th September, 2025)",
-      "timestamp": "2025-09-06T14:00:00Z",
-      "description": "Recording of concluding words at the Old Clee service on the 6th of September 2025",
-      "category": "services",
-      "filename": "concluding-words-06-09-2025.mp4"
-    }
+    
   ]
 }
