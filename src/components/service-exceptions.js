@@ -1,17 +1,10 @@
-// You ONLY edit this file.
-// Add cancellations, feasts, or changed services.
+// NOTE, DO NOT USE THIS -- USE src/data/service-exceptions.json
 
 export const exceptions = [
-  // Example entries (delete or keep as you like):
-
-  // {
-  //   date: "2025-01-19",
-  //   type: "cancelled"
-  // },
-  // {
-  //   date: "2025-12-25",
-  //   title: "Nativity Liturgy",
-  //   time: "10:00",
-  //   location: "St Aethelheard's, Louth"
-  // }
+  {/*{
+     date: "2025-12-25",
+     title: "Typica (Nativity of Christ)",
+     time: "10:00",
+     location: "St Aethelheard's, Louth"
+   }*/}
 ]

@@ -20,12 +20,12 @@
    
     {
       "text": "Newsletters",
-      "target": "/blog"
+      "target": "/newsletters"
     },
    
     {
       "text": "Contact",
-      "target": "/contact"
+      "target": "/contact-us"
     }
   ]
 }
