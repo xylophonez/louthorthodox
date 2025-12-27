@@ -17,12 +17,12 @@ const Events = () => {
     {
       id: 1,
       title: "Typica",
-      schedule: "Sundays 10am"
+      schedule: "Sundays 10:30am"
     },
     {
       id: 2,
-      title: "Icon painting",
-      schedule: "Mondays 1pm"
+      title: "Icon painting group",
+      schedule: "Mondays 10am-12pm"
     }
   ]
 
