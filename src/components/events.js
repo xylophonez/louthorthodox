@@ -1,11 +1,20 @@
 import * as React from "react"
+import { Link } from "gatsby"
 
-const EventItem = ({ title, schedule }) => {
+const EventItem = ({ title, schedule, to }) => {
   return (
     <div className="flex gap-4 items-start">
       <div className="w-3 h-3 bg-blue-600 rounded-full mt-1.5 flex-shrink-0" />
       <div>
-        <h3 className="font-semibold text-lg">{title}</h3>
+        <h3 className="font-semibold text-lg">
+          {to ? (
+            <Link to={to} className="text-blue-700 hover:text-blue-900">
+              {title}
+            </Link>
+          ) : (
+            title
+          )}
+        </h3>
         <p className="text-gray-600">{schedule}</p>
       </div>
     </div>
@@ -21,8 +30,9 @@ const Events = () => {
     },
     {
       id: 2,
-      title: "Icon painting group",
-      schedule: "Mondays 10am-12pm"
+      title: "Icon workshops",
+      schedule: "Mondays 10am-12pm",
+      to: "/icon-workshops"
     }
   ]
 
@@ -31,7 +41,12 @@ const Events = () => {
       <h2 className="text-2xl font-semibold mb-4 border-b pb-2">Events</h2>
       <div className="space-y-4">
         {pinnedEvents.map((event) => (
-          <EventItem key={event.id} title={event.title} schedule={event.schedule} />
+          <EventItem
+            key={event.id}
+            title={event.title}
+            schedule={event.schedule}
+            to={event.to}
+          />
         ))}
       </div>
     </div>
