@@ -21,7 +21,11 @@ exports.createPages = async ({ graphql, actions, reporter }) => {
   // Get all markdown blog posts, videos, and galleries
   const result = await graphql(`
     {
-      allMarkdownRemark(sort: { frontmatter: { date: ASC } }, limit: 1000) {
+      allMarkdownRemark(
+        filter: { fields: { slug: { ne: null } } }
+        sort: { frontmatter: { date: ASC } }
+        limit: 1000
+      ) {
         nodes {
           id
           fields {
@@ -107,6 +111,7 @@ exports.onCreateNode = ({ node, actions, getNode }) => {
   const { createNodeField } = actions
 
   if (node.internal.type === `MarkdownRemark`) {
+    if (getNode(node.parent)?.sourceInstanceName !== `blog`) return
     const value = createFilePath({ node, getNode })
     // Prefix blog post paths with /blog
     const slug = `/blog${value}`
@@ -127,7 +132,7 @@ exports.createSchemaCustomization = ({ actions }) => {
 
   // Create a field extension to resolve video file paths
   createFieldExtension({
-    name: 'videoFile',
+    name: "videoFile",
     extend: () => ({
       resolve: async (source, args, context, info) => {
         if (!source.filename) {
@@ -135,13 +140,13 @@ exports.createSchemaCustomization = ({ actions }) => {
         }
 
         const videoFile = await context.nodeModel.findOne({
-          type: 'File',
+          type: "File",
           query: {
             filter: {
-              sourceInstanceName: { eq: 'videos' },
-              base: { eq: source.filename }
-            }
-          }
+              sourceInstanceName: { eq: "videos" },
+              base: { eq: source.filename },
+            },
+          },
         })
 
         if (!videoFile) {
@@ -150,12 +155,12 @@ exports.createSchemaCustomization = ({ actions }) => {
         }
 
         return videoFile
-      }
-    })
+      },
+    }),
   })
 
   createFieldExtension({
-    name: 'thumbnailFile',
+    name: "thumbnailFile",
     extend: () => ({
       resolve: async (source, args, context, info) => {
         if (!source.filename) {
@@ -163,16 +168,16 @@ exports.createSchemaCustomization = ({ actions }) => {
         }
 
         // Convert video filename to thumbnail filename (e.g., video.mp4 -> video.png)
-        const thumbnailFilename = source.filename.replace(/\.[^.]+$/, '.png')
+        const thumbnailFilename = source.filename.replace(/\.[^.]+$/, ".png")
 
         const thumbnailFile = await context.nodeModel.findOne({
-          type: 'File',
+          type: "File",
           query: {
             filter: {
-              sourceInstanceName: { eq: 'videos' },
-              base: { eq: thumbnailFilename }
-            }
-          }
+              sourceInstanceName: { eq: "videos" },
+              base: { eq: thumbnailFilename },
+            },
+          },
         })
 
         if (!thumbnailFile) {
@@ -181,8 +186,8 @@ exports.createSchemaCustomization = ({ actions }) => {
         }
 
         return thumbnailFile
-      }
-    })
+      },
+    }),
   })
 
   // Explicitly define the siteMetadata {} object
@@ -216,6 +221,9 @@ exports.createSchemaCustomization = ({ actions }) => {
     }
 
     type Frontmatter {
+      key: String
+      subtitle: String
+      banner: File @fileByRelativePath
       title: String
       description: String
       date: Date @dateformat

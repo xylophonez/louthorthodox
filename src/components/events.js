@@ -1,5 +1,7 @@
 import * as React from "react"
 import { Link } from "gatsby"
+import eventData from "../../content/copy/events.json"
+import site from "../../content/copy/site.json"
 
 const EventItem = ({ title, schedule, to }) => {
   return (
@@ -22,27 +24,17 @@ const EventItem = ({ title, schedule, to }) => {
 }
 
 const Events = () => {
-  const pinnedEvents = [
-    {
-      id: 1,
-      title: "Typica",
-      schedule: "Sundays 10:30am"
-    },
-    {
-      id: 2,
-      title: "Icon workshops",
-      schedule: "Mondays 10am-12pm",
-      to: "/icon-workshops"
-    }
-  ]
+  const pinnedEvents = eventData.events
 
   return (
     <div className="p-6 border rounded-lg shadow-sm">
-      <h2 className="text-2xl font-semibold mb-4 border-b pb-2">Events</h2>
+      <h2 className="text-2xl font-semibold mb-4 border-b pb-2">
+        {site.eventsTitle}
+      </h2>
       <div className="space-y-4">
-        {pinnedEvents.map((event) => (
+        {pinnedEvents.map(event => (
           <EventItem
-            key={event.id}
+            key={`${event.title}-${event.schedule}`}
             title={event.title}
             schedule={event.schedule}
             to={event.to}

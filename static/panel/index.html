@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Site Panel — St Aethelheard's Orthodox Church</title>
+<style>
+  :root {
+    --brand: #5D001E;
+    --brand-dark: #45001a;
+    --ok: #15803d;
+    --err: #b91c1c;
+    --border: #d1d5db;
+    --bg: #f3f4f6;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: #111827;
+    font-size: 16px;
+  }
+  header {
+    background: var(--brand);
+    color: #fff;
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  header h1 { font-size: 18px; margin: 0; font-weight: 600; }
+  header .who { font-size: 13px; opacity: .85; }
+  main { max-width: 980px; margin: 0 auto; padding: 20px 14px 80px; }
+  .tabs {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+  }
+  .tabs button {
+    border: 1px solid var(--border);
+    background: #fff;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 15px;
+    cursor: pointer;
+  }
+  .tabs button.active {
+    background: var(--brand);
+    color: #fff;
+    border-color: var(--brand);
+  }
+  .card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px;
+    margin-bottom: 16px;
+  }
+  .card h2 { margin: 0 0 6px; font-size: 20px; }
+  .card h3 { margin: 18px 0 6px; font-size: 16px; }
+  .hint { color: #6b7280; font-size: 14px; margin: 4px 0 12px; }
+  label { display: block; font-weight: 600; font-size: 14px; margin: 12px 0 4px; }
+  input[type=text], input[type=date], input[type=time], input[type=password],
+  input[type=email], select, textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 15px;
+    font-family: inherit;
+    background: #fff;
+  }
+  textarea.body { min-height: 340px; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 14px; line-height: 1.5; }
+  button.primary {
+    background: var(--brand);
+    color: #fff;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 14px;
+  }
+  button.primary:hover { background: var(--brand-dark); }
+  button.primary:disabled { opacity: .5; cursor: wait; }
+  button.secondary, button.danger {
+    background: #fff;
+    border: 1px solid var(--border);
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 14px;
+    cursor: pointer;
+    margin-top: 8px;
+  }
+  button.danger { color: var(--err); border-color: #fca5a5; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+  @media (max-width: 640px) { .row { grid-template-columns: 1fr; } }
+  .status { margin-top: 12px; font-size: 15px; min-height: 22px; }
+  .status.ok { color: var(--ok); }
+  .status.err { color: var(--err); }
+  .list-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 4px;
+    border-bottom: 1px solid #e5e7eb;
+    flex-wrap: wrap;
+  }
+  .list-item:last-child { border-bottom: none; }
+  .list-item .title { font-weight: 600; }
+  .list-item .sub { color: #6b7280; font-size: 13px; }
+  .exception {
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--brand);
+    border-radius: 8px;
+    padding: 4px 14px 14px;
+    margin: 12px 0;
+    background: #fafafa;
+  }
+  .imgthumb { display: flex; align-items: center; gap: 10px; margin: 8px 0; }
+  .imgthumb img { width: 72px; height: 54px; object-fit: cover; border-radius: 6px; border: 1px solid var(--border); }
+  .banner-note {
+    background: #fef9c3;
+    border: 1px solid #fde047;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 14px;
+    margin-bottom: 16px;
+  }
+  #login-screen {
+    max-width: 380px;
+    margin: 60px auto;
+  }
+  .backlink { font-size: 14px; }
+  .backlink a { color: #fff; }
+  .crumbs { margin-bottom: 12px; font-size: 14px; }
+  .crumbs a { color: var(--brand); cursor: pointer; text-decoration: underline; }
+  /* Write / Preview toggle on the post editor */
+  .editor-tabs { display: flex; gap: 0; margin: 10px 0 0; }
+  .editor-tabs button {
+    border: 1px solid var(--border);
+    background: #f9fafb;
+    color: #374151;
+    padding: 8px 18px;
+    font-size: 14px;
+    cursor: pointer;
+    border-bottom: none;
+    border-radius: 8px 8px 0 0;
+    margin-right: 4px;
+  }
+  .editor-tabs button.active { background: #fff; font-weight: 600; color: var(--brand); }
+  .editor-pane textarea.body { border-top-left-radius: 0; }
+  /* Preview pane — mirrors the real blog page styles (src/styles/prose.css) */
+  .md-preview {
+    border: 1px solid var(--border);
+    border-radius: 0 8px 8px 8px;
+    background: #fff;
+    padding: 24px 28px;
+    min-height: 340px;
+    overflow-wrap: break-word;
+  }
+  .md-preview .pv-note {
+    font-size: 13px; color: #6b7280; background: #f9fafb;
+    border: 1px dashed var(--border); border-radius: 6px;
+    padding: 6px 10px; margin: 0 0 18px;
+  }
+  .md-preview article { max-width: 65ch; margin: 0 auto; }
+  .md-preview .pv-title { font-size: 2.2em; margin: 0 0 .25em; line-height: 1.2; color: #1a1a1a; font-weight: 700; }
+  .md-preview .pv-date { font-size: 1.12em; color: #666; margin: 0 0 1.1em; }
+  .md-preview h1 { font-size: 2.2em; margin: .8em 0 .5em; line-height: 1.11; }
+  .md-preview h2 { font-size: 1.6em; margin: 2em 0 1em; line-height: 1.33; }
+  .md-preview h3 { font-size: 1.36em; margin: 1.6em 0 .6em; line-height: 1.6; }
+  .md-preview h4, .md-preview h5, .md-preview h6 { margin: 1.5em 0 .5em; }
+  .md-preview p { margin: 1.25em 0; line-height: 1.75; font-size: 1.12em; }
+  .md-preview img { display: block; margin: 2em auto; max-width: 100%; height: auto; border-radius: 4px; }
+  .md-preview .pv-banner img {
+    width: 100%; aspect-ratio: 16/9; object-fit: cover;
+    border-radius: 8px; margin: 0 0 2em;
+  }
+  .md-preview img.pv-missing { padding: 30px 16px; background: #f3f4f6; }
+  .md-preview a { color: #2563eb; text-decoration: underline; font-weight: 500; }
+  .md-preview strong { font-weight: 600; }
+  .md-preview ul, .md-preview ol { margin: 1.25em 0; padding-left: 1.625em; }
+  .md-preview ul { list-style-type: disc; }
+  .md-preview ol { list-style-type: decimal; }
+  .md-preview li { margin: .5em 0; font-size: 1.12em; line-height: 1.75; }
+  .md-preview blockquote {
+    margin: 1.6em 0; padding-left: 1em;
+    border-left: .25em solid #e5e7eb;
+    font-style: italic; font-size: 1.12em; line-height: 1.75;
+  }
+  .md-preview code {
+    background: #f3f4f6; border-radius: 4px; padding: 2px 5px;
+    font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .9em;
+  }
+  .md-preview pre { background: #f3f4f6; border-radius: 8px; padding: 14px; overflow-x: auto; }
+  .md-preview pre code { background: none; padding: 0; }
+  .md-preview hr { border: none; border-top: 1px solid #e5e7eb; margin: 2em 0; }
+</style>
+</head>
+<body>
+<header>
+  <h1>✦ Site Panel — St Aethelheard's Orthodox Church</h1>
+  <div class="backlink"><span class="who" id="who"></span> &nbsp; <a href="/">← back to website</a></div>
+</header>
+<main id="app"></main>
+
+<script>
+"use strict";
+
+/* ------------------------------------------------------------------ */
+/* State + tiny helpers                                               */
+/* ------------------------------------------------------------------ */
+const $ = (sel, el) => (el || document).querySelector(sel);
+const app = $("#app");
+const state = {
+  password: sessionStorage.getItem("panel.password") || "",
+  name: localStorage.getItem("panel.name") || "",
+  tab: "posts",
+};
+
+function esc(s) {
+  return String(s == null ? "" : s)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+function b64encode(str) {
+  return btoa(String.fromCharCode(...new TextEncoder().encode(str)));
+}
+function b64decode(b64) {
+  const clean = b64.replace(/\s/g, "");
+  const bytes = Uint8Array.from(atob(clean), c => c.charCodeAt(0));
+  return new TextDecoder().decode(bytes);
+}
+function slugify(text) {
+  return String(text).toLowerCase()
+    .replace(/['’]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 60) || "untitled";
+}
+function today() {
+  const d = new Date();
+  return d.toISOString().slice(0, 10);
+}
+function setStatus(el, message, ok) {
+  el.textContent = message;
+  el.className = "status " + (ok ? "ok" : "err");
+}
+const SAVED_MSG = "✓ Saved. The website will update itself in a few minutes.";
+
+/* ------------------------------------------------------------------ */
+/* API                                                                */
+/* ------------------------------------------------------------------ */
+async function api(method, url, body) {
+  const response = await fetch(url, {
+    method,
+    headers: {
+      "Authorization": "Basic " + btoa("editor:" + state.password),
+      ...(body ? { "Content-Type": "application/json" } : {}),
+    },
+    body: body ? JSON.stringify(body) : undefined,
+  });
+  let data = null;
+  try { data = await response.json(); } catch (e) { data = {}; }
+  if (!response.ok) {
+    const err = new Error(data.error || ("Error " + response.status));
+    err.status = response.status;
+    throw err;
+  }
+  return data;
+}
+const listDir = dir => api("GET", "/api/list?dir=" + encodeURIComponent(dir)).then(d => d.entries);
+const getFile = path => api("GET", "/api/file?path=" + encodeURIComponent(path));
+function putFile(path, textOrB64, opts) {
+  const o = opts || {};
+  return api("PUT", "/api/file", {
+    path,
+    content: o.raw ? textOrB64 : b64encode(textOrB64),
+    message: (o.message || "panel: update " + path) + (state.name ? " (by " + state.name + ")" : ""),
+    sha: o.sha,
+    skipDeploy: o.skipDeploy,
+  });
+}
+function deleteFile(path, sha, message, skipDeploy) {
+  return api("DELETE", "/api/file", {
+    path, sha,
+    message: (message || "panel: delete " + path) + (state.name ? " (by " + state.name + ")" : ""),
+    skipDeploy,
+  });
+}
+
+/* Shrink an image in the browser so uploads stay small. */
+function resizeImage(file, maxDim) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => {
+      let { width, height } = img;
+      const scale = Math.min(1, (maxDim || 1600) / Math.max(width, height));
+      width = Math.round(width * scale);
+      height = Math.round(height * scale);
+      const canvas = document.createElement("canvas");
+      canvas.width = width; canvas.height = height;
+      canvas.getContext("2d").drawImage(img, 0, 0, width, height);
+      const dataUrl = canvas.toDataURL("image/jpeg", 0.85);
+      resolve(dataUrl.split(",")[1]);
+    };
+    img.onerror = () => reject(new Error("Could not read that image file."));
+    img.src = URL.createObjectURL(file);
+  });
+}
+
+/* ------------------------------------------------------------------ */
+/* Very small frontmatter parser (only what our posts use)            */
+/* ------------------------------------------------------------------ */
+function parseFrontmatter(text) {
+  const match = text.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?/);
+  if (!match) return { fm: {}, body: text };
+  const fm = {};
+  match[1].split(/\r?\n/).forEach(line => {
+    const m = line.match(/^([A-Za-z_-]+):\s*(.*)$/);
+    if (m) fm[m[1]] = m[2].replace(/^["']|["']$/g, "").trim();
+  });
+  return { fm, body: text.slice(match[0].length) };
+}
+function buildFrontmatter(fm, body) {
+  const lines = Object.entries(fm)
+    .filter(([, v]) => v !== "" && v != null)
+    .map(([k, v]) => `${k}: ${JSON.stringify(String(v))}`);
+  return "---\n" + lines.join("\n") + "\n---\n\n" + body.replace(/^\s+/, "");
+}
+
+/* ------------------------------------------------------------------ */
+/* Tiny markdown renderer for the post preview. Covers what           */
+/* gatsby-transformer-remark does with our posts: headings, bold,     */
+/* italic, links, pictures, lists, quotes, code and rules. The text   */
+/* is HTML-escaped before any markup is added, so a post can never    */
+/* inject live HTML into the panel.                                   */
+/* ------------------------------------------------------------------ */
+function mdInline(text) {
+  const codes = [];
+  let s = text.replace(/`([^`]+)`/g, (m, c) => {
+    codes.push(c);
+    return "\x00" + (codes.length - 1) + "\x00";
+  });
+  s = s
+    .replace(/!\[([^\]]*)\]\(([^()\s]+)\)/g, '<img alt="$1" data-pv-src="$2">')
+    .replace(/\[([^\]]+)\]\(([^()\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
+    .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+    .replace(/__([^_]+)__/g, "<strong>$1</strong>")
+    .replace(/\*([^*\n]+)\*/g, "<em>$1</em>")
+    .replace(/(^|[^\w])_([^_\n]+)_(?=[^\w]|$)/g, "$1<em>$2</em>");
+  return s.replace(/\x00(\d+)\x00/g, (m, i) => "<code>" + codes[+i] + "</code>");
+}
+
+function mdToHtml(md) {
+  const lines = esc(md).replace(/\r\n?/g, "\n").split("\n");
+  const out = [];
+  let i = 0;
+  while (i < lines.length) {
+    const line = lines[i];
+    let m;
+    if (!line.trim()) { i++; continue; }
+    if (/^```/.test(line)) {
+      const buf = [];
+      i++;
+      while (i < lines.length && !/^```/.test(lines[i])) buf.push(lines[i++]);
+      i++;
+      out.push("<pre><code>" + buf.join("\n") + "</code></pre>");
+    } else if ((m = line.match(/^(#{1,6})\s+(.*)$/))) {
+      out.push(`<h${m[1].length}>` + mdInline(m[2]) + `</h${m[1].length}>`);
+      i++;
+    } else if (/^\s*(---+|\*\*\*+|___+)\s*$/.test(line)) {
+      out.push("<hr>");
+      i++;
+    } else if (/^\s*&gt;/.test(line)) {
+      const buf = [];
+      while (i < lines.length && /^\s*&gt;/.test(lines[i]))
+        buf.push(lines[i++].replace(/^\s*&gt;\s?/, ""));
+      out.push("<blockquote><p>" + mdInline(buf.join(" ")) + "</p></blockquote>");
+    } else if (/^\s*[-*+]\s+/.test(line)) {
+      const buf = [];
+      while (i < lines.length && /^\s*[-*+]\s+/.test(lines[i]))
+        buf.push(lines[i++].replace(/^\s*[-*+]\s+/, ""));
+      out.push("<ul>" + buf.map(x => "<li>" + mdInline(x) + "</li>").join("") + "</ul>");
+    } else if (/^\s*\d+[.)]\s+/.test(line)) {
+      const buf = [];
+      while (i < lines.length && /^\s*\d+[.)]\s+/.test(lines[i]))
+        buf.push(lines[i++].replace(/^\s*\d+[.)]\s+/, ""));
+      out.push("<ol>" + buf.map(x => "<li>" + mdInline(x) + "</li>").join("") + "</ol>");
+    } else {
+      const buf = [];
+      while (i < lines.length && lines[i].trim() &&
+             !/^(#{1,6}\s|```|\s*&gt;|\s*[-*+]\s+|\s*\d+[.)]\s+)/.test(lines[i]))
+        buf.push(lines[i++]);
+      out.push("<p>" + mdInline(buf.join(" ")) + "</p>");
+    }
+  }
+  return out.join("\n");
+}
+
+/* Pictures in posts point at files in the repo (./name.jpg). The     */
+/* preview fetches them through /api/file and swaps in blob URLs.     */
+const previewImageCache = new Map();
+const IMAGE_MIMES = { png: "image/png", gif: "image/gif", webp: "image/webp", svg: "image/svg+xml" };
+function fetchRepoImage(path) {
+  if (!previewImageCache.has(path)) {
+    previewImageCache.set(path, getFile(path).then(f => {
+      const bytes = Uint8Array.from(atob(f.content.replace(/\s/g, "")), c => c.charCodeAt(0));
+      const ext = path.split(".").pop().toLowerCase();
+      return URL.createObjectURL(new Blob([bytes], { type: IMAGE_MIMES[ext] || "image/jpeg" }));
+    }).catch(err => { previewImageCache.delete(path); throw err; }));
+  }
+  return previewImageCache.get(path);
+}
+function resolvePreviewImages(pane, slug) {
+  pane.querySelectorAll("img[data-pv-src]").forEach(async img => {
+    const src = img.getAttribute("data-pv-src");
+    if (/^(https?:|data:|\/)/.test(src)) { img.src = src; return; }
+    const name = src.replace(/^\.\//, "");
+    try {
+      img.src = await fetchRepoImage(`content/blog/${slug}/${name}`);
+    } catch (e) {
+      img.classList.add("pv-missing");
+      img.alt = "Picture not found yet: " + name;
+    }
+  });
+}
+
+function prettyDate(iso) {
+  const d = new Date(String(iso).length === 10 ? iso + "T12:00:00Z" : iso);
+  if (isNaN(d)) return String(iso);
+  return d.toLocaleDateString("en-US", { month: "long", day: "2-digit", year: "numeric" });
+}
+
+/* ------------------------------------------------------------------ */
+/* Rendering                                                          */
+/* ------------------------------------------------------------------ */
+function render() {
+  $("#who").textContent = state.name ? "Signed in as " + state.name : "";
+  if (!state.password) { renderLogin(); return; }
+  renderShell();
+}
+
+function renderLogin(msg) {
+  app.innerHTML = `
+    <div id="login-screen" class="card">
+      <h2>Sign in</h2>
+      <p class="hint">This page is for people who look after the website.</p>
+      <label>Your name (shown in the change history)</label>
+      <input type="text" id="login-name" value="${esc(state.name)}" autocomplete="name">
+      <label>Panel password</label>
+      <input type="password" id="login-pass" autocomplete="current-password">
+      <button class="primary" id="login-btn">Sign in</button>
+      <div class="status err">${esc(msg || "")}</div>
+    </div>`;
+  const doLogin = async () => {
+    const btn = $("#login-btn");
+    btn.disabled = true;
+    state.name = $("#login-name").value.trim();
+    state.password = $("#login-pass").value;
+    try {
+      await api("POST", "/api/auth");
+      sessionStorage.setItem("panel.password", state.password);
+      localStorage.setItem("panel.name", state.name);
+      render();
+    } catch (e) {
+      state.password = "";
+      renderLogin(e.message);
+    }
+  };
+  $("#login-btn").onclick = doLogin;
+  $("#login-pass").onkeydown = e => { if (e.key === "Enter") doLogin(); };
+}
+
+const TABS = [
+  ["posts", "📰 News posts"],
+  ["schedule", "📅 Service schedule"],
+  ["events", "📌 Events"],
+  ["galleries", "🖼 Photo galleries"],
+  ["videos", "🎬 Videos"],
+  ["copy", "✏️ Page text"],
+];
+
+function renderShell() {
+  app.innerHTML = `
+    <div class="tabs">
+      ${TABS.map(([id, label]) =>
+        `<button data-tab="${id}" class="${state.tab === id ? "active" : ""}">${label}</button>`).join("")}
+      <button data-tab="__logout" style="margin-left:auto">Sign out</button>
+    </div>
+    <div id="tab-body"><div class="card">Loading…</div></div>`;
+  app.querySelectorAll(".tabs button").forEach(btn => {
+    btn.onclick = () => {
+      if (btn.dataset.tab === "__logout") {
+        sessionStorage.removeItem("panel.password");
+        state.password = "";
+        render();
+        return;
+      }
+      state.tab = btn.dataset.tab;
+      renderShell();
+    };
+  });
+  const body = $("#tab-body");
+  const renderers = {
+    posts: renderPosts, schedule: renderSchedule,
+    galleries: renderGalleries, videos: renderVideos, copy: renderCopy, events: renderEvents,
+  };
+  renderers[state.tab](body).catch(e => {
+    body.innerHTML = `<div class="card"><div class="status err">${esc(e.message)}</div></div>`;
+    if (e.status === 401) { state.password = ""; render(); }
+  });
+}
+
+/* ------------------------------------------------------------------ */
+/* Tab: News posts                                                    */
+/* ------------------------------------------------------------------ */
+async function renderPosts(body) {
+  const entries = await listDir("content/blog");
+  const dirs = entries.filter(e => e.type === "dir").sort((a, b) => b.name.localeCompare(a.name));
+  body.innerHTML = `
+    <div class="card">
+      <h2>News posts &amp; newsletters</h2>
+      <p class="hint">Click a post to edit it, or start a new one.</p>
+      <button class="primary" id="new-post">+ New post</button>
+      <div id="post-list">${dirs.map(d => `
+        <div class="list-item">
+          <div><div class="title">${esc(d.name)}</div>
+          <div class="sub">/blog/${esc(d.name)}/</div></div>
+          <button class="secondary" data-open="${esc(d.name)}">Edit</button>
+        </div>`).join("") || "<p class='hint'>No posts yet.</p>"}
+      </div>
+    </div>`;
+  $("#new-post", body).onclick = () => openPostEditor(body, null);
+  body.querySelectorAll("[data-open]").forEach(btn => {
+    btn.onclick = () => openPostEditor(body, btn.dataset.open);
+  });
+}
+
+async function openPostEditor(body, slug) {
+  const isNew = !slug;
+  let fm = { title: "", date: new Date().toISOString(), description: "" };
+  let postBody = "";
+  let sha = null;
+  if (!isNew) {
+    body.innerHTML = "<div class='card'>Loading post…</div>";
+    const file = await getFile(`content/blog/${slug}/index.md`);
+    sha = file.sha;
+    const parsed = parseFrontmatter(b64decode(file.content));
+    fm = Object.assign(fm, parsed.fm);
+    postBody = parsed.body;
+  }
+  body.innerHTML = `
+    <div class="crumbs"><a id="back">← All posts</a></div>
+    <div class="card">
+      <h2>${isNew ? "New post" : "Edit: " + esc(slug)}</h2>
+      <div class="row">
+        <div><label>Title</label>
+        <input type="text" id="p-title" value="${esc(fm.title)}"></div>
+        <div><label>Date</label>
+        <input type="date" id="p-date" value="${esc(String(fm.date).slice(0, 10) || today())}"></div>
+      </div>
+      <label>Short description (shown in previews and Google)</label>
+      <input type="text" id="p-desc" value="${esc(fm.description)}">
+      <label>Post text</label>
+      <p class="hint">Plain text works fine. Extras: <b>## Heading</b> makes a heading,
+        <b>**bold**</b> makes bold text, and a blank line starts a new paragraph.
+        Pictures you add appear where the cursor is.
+        Use <b>Preview</b> to see the post the way visitors will.</p>
+      <div class="editor-tabs">
+        <button type="button" id="p-tab-write" class="active">✏️ Write</button>
+        <button type="button" id="p-tab-preview">👁 Preview</button>
+      </div>
+      <div class="editor-pane">
+        <textarea class="body" id="p-body">${esc(postBody)}</textarea>
+        <div class="md-preview" id="p-preview" hidden></div>
+      </div>
+      <div>
+        <label>Add a picture to this post</label>
+        <p class="hint">Goes into the post text where the cursor is.</p>
+        <input type="file" id="p-image" accept="image/*">
+      </div>
+      <div>
+        <label>Banner picture</label>
+        <p class="hint">The wide picture shown above the title. Choosing a new file replaces it.</p>
+        <div class="imgthumb" id="p-banner-row" hidden>
+          <img id="p-banner-thumb" alt="Current banner">
+          <span class="sub" id="p-banner-name"></span>
+          <button class="danger" type="button" id="p-banner-remove">Remove banner</button>
+        </div>
+        <input type="file" id="p-banner" accept="image/*">
+      </div>
+      <button class="primary" id="p-save">Save post</button>
+      ${isNew ? "" : `<button class="danger" id="p-delete" style="margin-left:10px">Delete this post…</button>`}
+      <div class="status" id="p-status"></div>
+    </div>`;
+  const status = $("#p-status", body);
+  $("#back", body).onclick = () => renderPosts(body);
+
+  const writeTab = $("#p-tab-write", body);
+  const previewTab = $("#p-tab-preview", body);
+  const bodyArea = $("#p-body", body);
+  const previewPane = $("#p-preview", body);
+  writeTab.onclick = () => {
+    writeTab.classList.add("active");
+    previewTab.classList.remove("active");
+    previewPane.hidden = true;
+    bodyArea.hidden = false;
+    bodyArea.focus();
+  };
+  previewTab.onclick = () => {
+    previewTab.classList.add("active");
+    writeTab.classList.remove("active");
+    const title = $("#p-title", body).value.trim();
+    const date = $("#p-date", body).value || today();
+    previewPane.innerHTML = `
+      <p class="pv-note">This is a preview — nothing is saved until you press “Save post”.</p>
+      <article>
+        ${fm.banner ? `<div class="pv-banner"><img data-pv-src="./${esc(fm.banner)}" alt=""></div>` : ""}
+        <h1 class="pv-title">${esc(title || "(no title yet)")}</h1>
+        <p class="pv-date">${esc(prettyDate(date))}</p>
+        ${mdToHtml(bodyArea.value)}
+      </article>`;
+    bodyArea.hidden = true;
+    previewPane.hidden = false;
+    resolvePreviewImages(previewPane, slug || slugify(title || "untitled"));
+  };
+
+  const bannerRow = $("#p-banner-row", body);
+  const bannerThumb = $("#p-banner-thumb", body);
+  const bannerNameEl = $("#p-banner-name", body);
+  async function showBanner() {
+    if (!fm.banner) { bannerRow.hidden = true; return; }
+    bannerRow.hidden = false;
+    bannerNameEl.textContent = fm.banner;
+    bannerThumb.removeAttribute("src");
+    if (slug) {
+      try { bannerThumb.src = await fetchRepoImage(`content/blog/${slug}/${fm.banner}`); }
+      catch (e) { /* not uploaded yet — name alone is enough */ }
+    }
+  }
+  showBanner();
+
+  $("#p-banner", body).onchange = async e => {
+    const f = e.target.files[0];
+    if (!f) return;
+    setStatus(status, "Uploading banner…", true);
+    try {
+      const title = $("#p-title", body).value.trim();
+      if (!slug && !title) throw new Error("Please give the post a title first.");
+      const theSlug = slug || slugify(title);
+      const path = `content/blog/${theSlug}/banner.jpg`;
+      const b64 = await resizeImage(f, 1600);
+      let oldSha;
+      try { oldSha = (await getFile(path)).sha; } catch (err) { /* new banner */ }
+      await putFile(path, b64,
+        { raw: true, sha: oldSha, skipDeploy: true, message: `panel: banner for ${theSlug}` });
+      previewImageCache.delete(path);
+      fm.banner = "banner.jpg";
+      slug = theSlug;
+      showBanner();
+      setStatus(status, "✓ Banner uploaded — remember to Save the post.", true);
+    } catch (err) { setStatus(status, err.message, false); }
+    e.target.value = "";
+  };
+
+  $("#p-banner-remove", body).onclick = () => {
+    fm.banner = "";
+    showBanner();
+    setStatus(status, "Banner will be removed when you Save the post.", true);
+  };
+
+  $("#p-image", body).onchange = async e => {
+    const f = e.target.files[0];
+    if (!f) return;
+    setStatus(status, "Uploading picture…", true);
+    try {
+      const theSlug = slug || slugify($("#p-title", body).value);
+      const name = slugify(f.name.replace(/\.[^.]+$/, "")) + ".jpg";
+      const b64 = await resizeImage(f, 1600);
+      await putFile(`content/blog/${theSlug}/${name}`, b64,
+        { raw: true, skipDeploy: true, message: `panel: add image to ${theSlug}` });
+      const ta = $("#p-body", body);
+      const at = ta.selectionStart || ta.value.length;
+      ta.value = ta.value.slice(0, at) + `\n\n![](./${name})\n\n` + ta.value.slice(at);
+      slug = theSlug;
+      setStatus(status, "✓ Picture added — remember to Save the post.", true);
+    } catch (err) { setStatus(status, err.message, false); }
+    e.target.value = "";
+  };
+
+  $("#p-save", body).onclick = async () => {
+    const btn = $("#p-save", body);
+    btn.disabled = true;
+    setStatus(status, "Saving…", true);
+    try {
+      const title = $("#p-title", body).value.trim();
+      if (!title) throw new Error("Please give the post a title.");
+      const theSlug = slug || slugify(title);
+      const text = buildFrontmatter({
+        title,
+        date: ($("#p-date", body).value || today()) + "T12:00:00.000Z",
+        description: $("#p-desc", body).value.trim(),
+        banner: fm.banner, draft: fm.draft,
+      }, $("#p-body", body).value);
+      const result = await putFile(`content/blog/${theSlug}/index.md`, text,
+        { sha, message: `panel: ${isNew && !sha ? "new post" : "update post"} ${theSlug}` });
+      sha = result.sha;
+      slug = theSlug;
+      setStatus(status, SAVED_MSG, true);
+    } catch (err) { setStatus(status, err.message, false); }
+    btn.disabled = false;
+  };
+
+  const deleteButton = $("#p-delete", body);
+  if (deleteButton) deleteButton.onclick = async () => {
+    if (!confirm(`Really delete the post "${slug}" and its pictures? This cannot be undone from here.`)) return;
+    setStatus(status, "Deleting…", true);
+    try {
+      const files = await listDir(`content/blog/${slug}`);
+      for (let i = 0; i < files.length; i++) {
+        const f = files[i];
+        await deleteFile(f.path, f.sha, `panel: delete post ${slug}`, i < files.length - 1);
+      }
+      await renderPosts(body);
+    } catch (err) { setStatus(status, err.message, false); }
+  };
+}
+
+/* ------------------------------------------------------------------ */
+/* Tab: Service schedule (exceptions)                                 */
+/* ------------------------------------------------------------------ */
+const EXCEPTION_PATH = "src/data/service-exceptions.json";
+
+async function renderSchedule(body) {
+  const file = await getFile(EXCEPTION_PATH);
+  const data = JSON.parse(b64decode(file.content));
+  let exceptions = data.exceptions || [];
+
+  const typeOptions = v => `
+    <option value="" ${!v || v === "" ? "selected" : ""}>Extra / special service</option>
+    <option value="replacement" ${v === "replacement" ? "selected" : ""}>Replaces the normal Sunday service</option>
+    <option value="cancelled" ${v === "cancelled" ? "selected" : ""}>Service cancelled</option>`;
+
+  const rowHtml = (ex, i) => `
+    <div class="exception" data-i="${i}">
+      <div class="row">
+        <div><label>Date</label><input type="date" data-f="date" value="${esc(ex.date)}"></div>
+        <div><label>What kind of change?</label><select data-f="type">${typeOptions(ex.type)}</select></div>
+      </div>
+      <div class="row">
+        <div><label>Name of the service</label><input type="text" data-f="title" value="${esc(ex.title)}" placeholder="e.g. Paschal Divine Liturgy"></div>
+        <div><label>Start time</label><input type="time" data-f="time" value="${esc(ex.time)}"></div>
+      </div>
+      <div class="row">
+        <div><label>Church / location name</label><input type="text" data-f="location" value="${esc(ex.location)}"></div>
+        <div><label>Address</label><input type="text" data-f="address" value="${esc(ex.address)}"></div>
+      </div>
+      <label>Note for the congregation (optional)</label>
+      <input type="text" data-f="description" value="${esc(ex.description)}">
+      <label>Map link (optional — paste a Google Maps link)</label>
+      <input type="text" data-f="mapSrc" value="${esc(ex.mapSrc)}">
+      <button class="danger" data-remove="${i}">Remove this change</button>
+    </div>`;
+
+  const draw = () => {
+    body.innerHTML = `
+      <div class="card">
+        <h2>Changes to the normal service schedule</h2>
+        <p class="hint">The regular service is configured under Page text.
+        Add an entry here whenever a service is <b>moved, extra, or cancelled</b> —
+        for example feast days, Holy Week, or a pilgrimage. Old dates are harmless; you can tidy them up whenever you like.</p>
+        <div id="ex-list">${exceptions.map(rowHtml).join("")}</div>
+        <button class="secondary" id="ex-add">+ Add a schedule change</button><br>
+        <button class="primary" id="ex-save">Save schedule</button>
+        <div class="status" id="ex-status"></div>
+      </div>`;
+    const collect = () => {
+      body.querySelectorAll(".exception").forEach(div => {
+        const i = Number(div.dataset.i);
+        div.querySelectorAll("[data-f]").forEach(input => {
+          exceptions[i][input.dataset.f] = input.value.trim();
+        });
+      });
+      exceptions.forEach(ex => {
+        Object.keys(ex).forEach(k => { if (ex[k] === "") delete ex[k]; });
+      });
+    };
+    $("#ex-add", body).onclick = () => {
+      collect();
+      exceptions.push({ date: today(), title: "", time: "10:00", location: "", address: "", description: "" });
+      draw();
+    };
+    body.querySelectorAll("[data-remove]").forEach(btn => {
+      btn.onclick = () => {
+        collect();
+        exceptions.splice(Number(btn.dataset.remove), 1);
+        draw();
+      };
+    });
+    $("#ex-save", body).onclick = async () => {
+      const btn = $("#ex-save", body), status = $("#ex-status", body);
+      btn.disabled = true;
+      setStatus(status, "Saving…", true);
+      try {
+        collect();
+        const bad = exceptions.find(ex => !ex.date);
+        if (bad) throw new Error("Every schedule change needs a date.");
+        exceptions.sort((a, b) => a.date.localeCompare(b.date));
+        const result = await putFile(EXCEPTION_PATH,
+          JSON.stringify({ exceptions }, null, 2) + "\n",
+          { sha: file.sha, message: "panel: update service schedule" });
+        file.sha = result.sha;
+        setStatus(status, SAVED_MSG, true);
+        draw();
+        setStatus($("#ex-status", body), SAVED_MSG, true);
+      } catch (err) {
+        setStatus($("#ex-status", body), err.message, false);
+        btn.disabled = false;
+      }
+    };
+  };
+  draw();
+}
+
+/* ------------------------------------------------------------------ */
+/* Tab: Galleries                                                     */
+/* ------------------------------------------------------------------ */
+const GALLERIES_PATH = "content/galleries/galleries.json";
+
+async function renderGalleries(body) {
+  const file = await getFile(GALLERIES_PATH);
+  const data = JSON.parse(b64decode(file.content));
+  let galleries = data.galleries || [];
+
+  const draw = () => {
+    body.innerHTML = `
+      <div class="card">
+        <h2>Photo galleries</h2>
+        <p class="hint">Each gallery is a page of photos with captions (for example a pilgrimage or feast).</p>
+        <button class="primary" id="g-new">+ New gallery</button>
+        <div>${galleries.map((g, i) => `
+          <div class="list-item">
+            <div><div class="title">${esc(g.title)}</div>
+            <div class="sub">${(g.images || []).length} photos — /galleries/${esc(g.id)}</div></div>
+            <button class="secondary" data-open="${i}">Edit</button>
+          </div>`).join("") || "<p class='hint'>No galleries yet.</p>"}
+        </div>
+      </div>`;
+    $("#g-new", body).onclick = () => {
+      const title = prompt("Name of the new gallery (e.g. Pascha 2026):");
+      if (!title) return;
+      galleries.push({
+        id: slugify(title), title,
+        description: "", timestamp: new Date().toISOString(),
+        category: "events", images: [],
+      });
+      openGallery(galleries.length - 1);
+    };
+    body.querySelectorAll("[data-open]").forEach(btn => {
+      btn.onclick = () => openGallery(Number(btn.dataset.open));
+    });
+  };
+
+  const openGallery = idx => {
+    const g = galleries[idx];
+    body.innerHTML = `
+      <div class="crumbs"><a id="back">← All galleries</a></div>
+      <div class="card">
+        <h2>${esc(g.title)}</h2>
+        <div class="row">
+          <div><label>Gallery title</label><input type="text" id="g-title" value="${esc(g.title)}"></div>
+          <div><label>Date</label><input type="date" id="g-date" value="${esc(String(g.timestamp).slice(0, 10))}"></div>
+        </div>
+        <label>Description</label>
+        <input type="text" id="g-desc" value="${esc(g.description)}">
+        <h3>Photos</h3>
+        <div id="g-images">${(g.images || []).map((img, j) => `
+          <div class="imgthumb">
+            <img data-thumb="${esc(g.id)}/${esc(img.filename)}" alt="" style="visibility:hidden">
+            <div style="flex:1">
+              <div class="sub">${esc(img.filename)}</div>
+              <input type="text" data-caption="${j}" value="${esc(img.caption)}" placeholder="Caption for this photo">
+            </div>
+            <button class="danger" data-removeimg="${j}">Remove</button>
+          </div>`).join("") || "<p class='hint'>No photos yet.</p>"}
+        </div>
+        <label>Add photos (you can pick several at once)</label>
+        <input type="file" id="g-upload" accept="image/*" multiple>
+        <br>
+        <button class="primary" id="g-save">Save gallery</button>
+        <div class="status" id="g-status"></div>
+      </div>`;
+    const status = $("#g-status", body);
+    $("#back", body).onclick = draw;
+
+    // Load small previews through the API, one at a time.
+    (async () => {
+      for (const img of body.querySelectorAll("[data-thumb]")) {
+        try {
+          const f = await getFile("content/galleries/" + img.dataset.thumb);
+          img.src = "data:image/jpeg;base64," + f.content.replace(/\s/g, "");
+          img.style.visibility = "visible";
+        } catch (e) { /* preview is optional */ }
+      }
+    })();
+
+    const collect = () => {
+      g.title = $("#g-title", body).value.trim() || g.title;
+      g.description = $("#g-desc", body).value.trim();
+      const d = $("#g-date", body).value;
+      if (d) g.timestamp = d + "T10:00:00Z";
+      body.querySelectorAll("[data-caption]").forEach(input => {
+        g.images[Number(input.dataset.caption)].caption = input.value.trim();
+      });
+    };
+    body.querySelectorAll("[data-removeimg]").forEach(btn => {
+      btn.onclick = () => {
+        collect();
+        g.images.splice(Number(btn.dataset.removeimg), 1);
+        g.images.forEach((img, j) => { img.order = j + 1; });
+        openGallery(idx);
+      };
+    });
+    $("#g-upload", body).onchange = async e => {
+      const files = [...e.target.files];
+      if (!files.length) return;
+      collect();
+      try {
+        for (let n = 0; n < files.length; n++) {
+          setStatus(status, `Uploading photo ${n + 1} of ${files.length}…`, true);
+          const f = files[n];
+          const name = slugify(f.name.replace(/\.[^.]+$/, "")) + ".jpg";
+          const b64 = await resizeImage(f, 1600);
+          await putFile(`content/galleries/${g.id}/${name}`, b64,
+            { raw: true, skipDeploy: true, message: `panel: add photo to ${g.id}` });
+          if (!g.images.some(img => img.filename === name)) {
+            g.images.push({ filename: name, caption: "", order: g.images.length + 1 });
+          }
+        }
+        setStatus(status, "✓ Photos uploaded — remember to Save the gallery.", true);
+        openGallery(idx);
+        setStatus($("#g-status", body), "✓ Photos uploaded — remember to Save the gallery.", true);
+      } catch (err) { setStatus($("#g-status", body), err.message, false); }
+    };
+    $("#g-save", body).onclick = async () => {
+      const btn = $("#g-save", body);
+      btn.disabled = true;
+      setStatus(status, "Saving…", true);
+      try {
+        collect();
+        const result = await putFile(GALLERIES_PATH,
+          JSON.stringify({ galleries }, null, 2) + "\n",
+          { sha: file.sha, message: `panel: update gallery ${g.id}` });
+        file.sha = result.sha;
+        setStatus(status, SAVED_MSG, true);
+      } catch (err) { setStatus(status, err.message, false); }
+      btn.disabled = false;
+    };
+  };
+  draw();
+}
+
+/* ------------------------------------------------------------------ */
+/* Tab: Videos                                                        */
+/* ------------------------------------------------------------------ */
+const VIDEOS_PATH = "content/videos/videos.json";
+
+async function renderVideos(body) {
+  const file = await getFile(VIDEOS_PATH);
+  const data = JSON.parse(b64decode(file.content));
+  let videos = data.videos || [];
+
+  const draw = () => {
+    body.innerHTML = `
+      <div class="card">
+        <h2>Videos</h2>
+        <div class="banner-note">Video <i>files</i> are too big to upload from this page —
+          send new recordings to the webmaster. Here you can fix titles and descriptions,
+          or remove a video from the site.</div>
+        <div>${videos.map((v, i) => `
+          <div class="exception">
+            <div class="row">
+              <div><label>Title</label><input type="text" data-i="${i}" data-f="title" value="${esc(v.title)}"></div>
+              <div><label>Category</label>
+                <select data-i="${i}" data-f="category">
+                  ${["homilies", "gospel", "tours", "services", "other"].map(c =>
+                    `<option value="${c}" ${v.category === c ? "selected" : ""}>${c}</option>`).join("")}
+                </select></div>
+            </div>
+            <label>Description</label>
+            <input type="text" data-i="${i}" data-f="description" value="${esc(v.description)}">
+            <p class="hint">File: ${esc(v.filename)}</p>
+            <button class="danger" data-remove="${i}">Remove from website</button>
+          </div>`).join("") || "<p class='hint'>No videos.</p>"}
+        </div>
+        <button class="primary" id="v-save">Save videos</button>
+        <div class="status" id="v-status"></div>
+      </div>`;
+    const collect = () => {
+      body.querySelectorAll("[data-f]").forEach(input => {
+        videos[Number(input.dataset.i)][input.dataset.f] = input.value.trim();
+      });
+    };
+    body.querySelectorAll("[data-remove]").forEach(btn => {
+      btn.onclick = () => {
+        collect();
+        videos.splice(Number(btn.dataset.remove), 1);
+        draw();
+      };
+    });
+    $("#v-save", body).onclick = async () => {
+      const btn = $("#v-save", body), status = $("#v-status", body);
+      btn.disabled = true;
+      setStatus(status, "Saving…", true);
+      try {
+        collect();
+        const result = await putFile(VIDEOS_PATH,
+          JSON.stringify({ videos }, null, 2) + "\n",
+          { sha: file.sha, message: "panel: update videos" });
+        file.sha = result.sha;
+        setStatus(status, SAVED_MSG, true);
+      } catch (err) { setStatus(status, err.message, false); }
+      btn.disabled = false;
+    };
+  };
+  draw();
+}
+
+/* ------------------------------------------------------------------ */
+/* Tab: Page text (site.json + markdown pages)                        */
+/* ------------------------------------------------------------------ */
+const SITE_PATH = "content/copy/site.json";
+const COPY_PAGES = [
+  ["content/copy/about.md", "About page"],
+  ["content/copy/st-aethelheard.md", "Saint Aethelheard page"],
+  ["content/copy/contact.md", "Contact page"],
+  ["content/copy/services.md", "Services page"],
+  ["content/copy/icon-workshops.md", "Icon workshops page"],
+  ["content/copy/locations.md", "Locations page"],
+];
+
+function siteFields(value, prefix = []) {
+  return Object.entries(value).map(([key, item]) => {
+    const keys = [...prefix, key];
+    const path = keys.join(".");
+    const fieldPath = esc(JSON.stringify(keys));
+    if (item && typeof item === "object" && !Array.isArray(item)) {
+      return `<h3>${esc(path)}</h3>${siteFields(item, keys)}`;
+    }
+    if (Array.isArray(item)) {
+      return `<label>${esc(path)} (JSON)</label><textarea rows="8" data-site="${fieldPath}" data-kind="json">${esc(JSON.stringify(item, null, 2))}</textarea>`;
+    }
+    return `<label>${esc(path)}</label><input data-site="${fieldPath}" data-kind="${typeof item}" type="${typeof item === "number" ? "number" : path === "service.time" ? "time" : "text"}" value="${esc(item)}">`;
+  }).join("");
+}
+
+function collectSiteFields(site, body) {
+  body.querySelectorAll("[data-site]").forEach(input => {
+    const keys = JSON.parse(input.dataset.site);
+    const key = keys.pop();
+    const target = keys.reduce((value, name) => value[name], site);
+    target[key] = input.dataset.kind === "json" ? JSON.parse(input.value) : input.dataset.kind === "number" ? Number(input.value) : input.value.trim();
+  });
+}
+
+async function renderEvents(body) {
+  const path = "content/copy/events.json";
+  const file = await getFile(path);
+  const data = JSON.parse(b64decode(file.content));
+  let events = data.events;
+  const collect = () => {
+    body.querySelectorAll("[data-event]").forEach(row => {
+      row.querySelectorAll("[data-field]").forEach(input => {
+        events[Number(row.dataset.event)][input.dataset.field] = input.value.trim();
+      });
+    });
+  };
+  const draw = () => {
+    body.innerHTML = `<div class="card"><h2>Home page events</h2><p class="hint">Add or remove events, recurring activities and announcements. Link is optional and must start with / for a page on this site.</p>
+      ${events.map((event, index) => `<div class="exception" data-event="${index}"><label>Title</label><input data-field="title" value="${esc(event.title)}"><label>Schedule / description</label><input data-field="schedule" value="${esc(event.schedule)}"><label>Page link</label><input data-field="to" value="${esc(event.to)}"><button data-remove-event="${index}" class="danger">Remove event</button></div>`).join("")}
+      <button id="event-add">+ Add event</button><br><button id="event-save" class="primary">Save events</button><div id="event-status" class="status"></div></div>`;
+    $("#event-add", body).onclick = () => { collect(); events.push({ title: "", schedule: "", to: "" }); draw(); };
+    body.querySelectorAll("[data-remove-event]").forEach(button => {
+      button.onclick = () => { collect(); events.splice(Number(button.dataset.removeEvent), 1); draw(); };
+    });
+    $("#event-save", body).onclick = async () => {
+      const button = $("#event-save", body), status = $("#event-status", body);
+      button.disabled = true;
+      try {
+        collect();
+        if (events.some(event => !event.title || !event.schedule || (event.to && (!event.to.startsWith("/") || event.to.startsWith("//"))))) throw new Error("Every event needs a title and schedule, and links must be local page paths.");
+        const result = await putFile(path, JSON.stringify({ events }, null, 2) + "\n", { sha: file.sha, message: "panel: update events" });
+        file.sha = result.sha;
+        setStatus(status, SAVED_MSG, true);
+      } catch (error) { setStatus(status, error.message, false); }
+      button.disabled = false;
+    };
+  };
+  draw();
+}
+
+async function renderCopy(body) {
+  const file = await getFile(SITE_PATH);
+  const site = JSON.parse(b64decode(file.content));
+
+  body.innerHTML = `
+    <div class="card">
+      <h2>Site details &amp; regular service</h2>
+      <p class="hint">Weekday is 0 for Sunday, 1 for Monday, through 6 for Saturday. Time uses 24-hour HH:MM. Contact page people and details are edited in the Contact page below.</p>
+      ${siteFields(site)}
+      <button class="primary" id="s-save">Save details</button>
+      <div class="status" id="s-status"></div>
+    </div>
+    <div id="copy-pages"></div>`;
+
+  $("#s-save", body).onclick = async () => {
+    const btn = $("#s-save", body), status = $("#s-status", body);
+    btn.disabled = true;
+    setStatus(status, "Saving…", true);
+    try {
+      collectSiteFields(site, body);
+      const result = await putFile(SITE_PATH, JSON.stringify(site, null, 2) + "\n",
+        { sha: file.sha, message: "panel: update contact/service details" });
+      file.sha = result.sha;
+      setStatus(status, SAVED_MSG, true);
+    } catch (err) { setStatus(status, err.message, false); }
+    btn.disabled = false;
+  };
+
+  const pagesDiv = $("#copy-pages", body);
+  for (const [path, label] of COPY_PAGES) {
+    const pageFile = await getFile(path);
+    const parsed = parseFrontmatter(b64decode(pageFile.content));
+    const div = document.createElement("div");
+    div.className = "card";
+    div.innerHTML = `
+      <h2>${esc(label)}</h2>
+      <label>Page heading</label>
+      <input type="text" data-role="title" value="${esc(parsed.fm.title)}">
+      <label>Sub-heading</label>
+      <input type="text" data-role="subtitle" value="${esc(parsed.fm.subtitle)}">
+      <label>Page text</label>
+      <p class="hint"><b>## Heading</b> makes a section heading, <b>**bold**</b> makes bold text,
+        a blank line starts a new paragraph.</p>
+      <textarea class="body" data-role="body">${esc(parsed.body)}</textarea>
+      <button class="primary" data-role="save">Save ${esc(label.toLowerCase())}</button>
+      <div class="status" data-role="status"></div>`;
+    pagesDiv.appendChild(div);
+    div.querySelector("[data-role=save]").onclick = async () => {
+      const btn = div.querySelector("[data-role=save]");
+      const status = div.querySelector("[data-role=status]");
+      btn.disabled = true;
+      setStatus(status, "Saving…", true);
+      try {
+        const text = buildFrontmatter({
+          key: parsed.fm.key,
+          title: div.querySelector("[data-role=title]").value.trim(),
+          subtitle: div.querySelector("[data-role=subtitle]").value.trim(),
+        }, div.querySelector("[data-role=body]").value);
+        const result = await putFile(path, text,
+          { sha: pageFile.sha, message: `panel: update ${label.toLowerCase()}` });
+        pageFile.sha = result.sha;
+        setStatus(status, SAVED_MSG, true);
+      } catch (err) { setStatus(status, err.message, false); }
+      btn.disabled = false;
+    };
+  }
+}
+
+render();
+</script>
+</body>
+</html>

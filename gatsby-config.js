@@ -18,6 +18,10 @@ module.exports = {
     siteUrl: `https://louthorthodox.uk`,
   },
   plugins: [
+    {
+      resolve: `gatsby-source-filesystem`,
+      options: { path: `${__dirname}/content/copy`, name: `copy` },
+    },
     `gatsby-plugin-postcss`,
     `gatsby-plugin-image`,
     `gatsby-transformer-json`,
@@ -33,6 +37,7 @@ module.exports = {
       options: {
         path: `${__dirname}/content/videos`,
         name: `videos`,
+        ignore: [`**/*-example.json`],
       },
     },
     {
@@ -40,6 +45,7 @@ module.exports = {
       options: {
         path: `${__dirname}/content/galleries`,
         name: `galleries`,
+        ignore: [`**/*-example.json`],
       },
     },
     {
@@ -116,7 +122,7 @@ module.exports = {
               })
             },
             query: `{
-              allMarkdownRemark(sort: {frontmatter: {date: DESC}}) {
+              allMarkdownRemark(filter: { fields: { slug: { ne: null } } }, sort: {frontmatter: {date: DESC}}) {
                 nodes {
                   excerpt
                   html
@@ -136,16 +142,16 @@ module.exports = {
         ],
       },
     },
-     {
-       resolve: `gatsby-plugin-manifest`,
-       options: {
-         name: `St. Aethelheard's Orthodox Christian church | Louth`,
-         short_name: `St. Aethelheard's Orthodox Christian church`,
-         start_url: `/`,
-         background_color: `#ffffff`,
-         display: `minimal-ui`,
-         icon: `src/images/icon.jpg`,
-       },
-     },
+    {
+      resolve: `gatsby-plugin-manifest`,
+      options: {
+        name: `St. Aethelheard's Orthodox Christian church | Louth`,
+        short_name: `St. Aethelheard's Orthodox Christian church`,
+        start_url: `/`,
+        background_color: `#ffffff`,
+        display: `minimal-ui`,
+        icon: `src/images/icon.jpg`,
+      },
+    },
   ],
 }

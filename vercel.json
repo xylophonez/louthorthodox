@@ -1,0 +1,3 @@
+{
+  "ignoreCommand": "if printf '%s' \"$VERCEL_GIT_COMMIT_MESSAGE\" | head -1 | grep -q '\\[vercel skip\\]$'; then exit 0; else exit 1; fi"
+}

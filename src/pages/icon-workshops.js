@@ -3,14 +3,10 @@ import { graphql } from "gatsby"
 import { GatsbyImage } from "gatsby-plugin-image"
 import Layout from "../components/layout"
 import Seo from "../components/seo"
+import PageCopy from "../components/page-copy"
+import site from "../../content/copy/site.json"
 
-const captions = {
-  "IMG_1676.jpg": "The first stage of icon: drawing traced onto gessoed board.",
-  "IMG_1672.jpg": "Egg tempera underpainting",
-  "IMG_1675.jpg": "Iconographer at work",
-  "IMG_1671.jpg": "Iconographer at work",
-  "IMG_1673.jpg": "Iconographers at work"
-}
+const captions = site.workshopCaptions
 
 const IconWorkshopsPage = ({ data, location }) => {
   const images = (data?.allFile?.nodes || []).map(node => ({
@@ -18,7 +14,7 @@ const IconWorkshopsPage = ({ data, location }) => {
     filename: node.base,
     cardImage: node.childImageSharp?.cardImage,
     modalImage: node.childImageSharp?.modalImage,
-    caption: captions[node.base]
+    caption: captions[node.base],
   }))
   const [activeImage, setActiveImage] = React.useState(null)
 
@@ -32,12 +28,7 @@ const IconWorkshopsPage = ({ data, location }) => {
     <Layout location={location} title="Icon workshops">
       <div className="max-w-6xl mx-auto py-12 px-4">
         <div className="max-w-3xl">
-          <h1 className="text-4xl font-bold mb-4">Icon workshops</h1>
-          <p className="text-lg text-gray-700 mb-3">
-            Learn traditional Byzantine Iconography in a church setting at Saint Aethelheard's.
-          </p>
-          <p className="text-gray-700 mb-3">Meets on Monday from 10am-12pm.</p>
-          <p className="text-gray-700 mb-8">Contact: Thecla Read, 01507 510589</p>
+          <PageCopy page={data.markdownRemark} />
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -107,13 +98,20 @@ export const Head = () => <Seo title="Icon workshops" />
 
 export const pageQuery = graphql`
   query IconWorkshopsImages {
+    markdownRemark(frontmatter: { key: { eq: "icon-workshops" } }) {
+      html
+      frontmatter {
+        title
+        subtitle
+      }
+    }
     allFile(
       filter: {
-        sourceInstanceName: {eq: "images"}
-        relativeDirectory: {eq: "iconpainting"}
-        extension: {regex: "/(jpg|jpeg|png)/"}
+        sourceInstanceName: { eq: "images" }
+        relativeDirectory: { eq: "iconpainting" }
+        extension: { regex: "/(jpg|jpeg|png)/" }
       }
-      sort: {name: ASC}
+      sort: { name: ASC }
     ) {
       nodes {
         id
@@ -123,7 +121,7 @@ export const pageQuery = graphql`
             width: 720
             aspectRatio: 1.3333
             placeholder: BLURRED
-            transformOptions: {fit: CONTAIN}
+            transformOptions: { fit: CONTAIN }
           )
           modalImage: gatsbyImageData(
             width: 1400

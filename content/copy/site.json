@@ -1,0 +1,64 @@
+{
+  "contact": {
+    "phone": "01507 610589",
+    "email": "theclaread@icloud.com"
+  },
+  "service": {
+    "churchName": "St Aethelheard's, Louth",
+    "address": "East Chapel, Louth Cemetery, London Road, B1520, Louth, Lincolnshire LN11 9QP",
+    "weekday": 0,
+    "title": "Typica",
+    "time": "10:30",
+    "mapSrc": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2380.988033687252!2d-0.004851523267489275!3d53.36136907229365!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x48787f861c550451%3A0x5daaab37546f27d4!2sSt%20Aethelheards%20Antiochian%20Greek%20Orthodox%20Church!5e0!3m2!1sen!2suk!4v1763849464483!5m2!1sen!2suk"
+  },
+  "home": {
+    "title": "Welcome to St. Aethelheard's Orthodox Church",
+    "subtitle": "Serving Louth and the surrounding villages"
+  },
+  "nav": {
+    "siteTitle": {
+      "main": "St Aethelheard's Orthodox Church",
+      "sub": "Antiochian Orthodox Christian Archdiocese of the British Isles and Ireland"
+    },
+    "links": [
+      {
+        "text": "About Us",
+        "target": "/about-us"
+      },
+      {
+        "text": "St Aethelheard",
+        "target": "/st-aethelheard"
+      },
+      {
+        "text": "Services",
+        "target": "/services"
+      },
+      {
+        "text": "Newsletters",
+        "target": "/newsletters"
+      },
+      {
+        "text": "Contact",
+        "target": "/contact-us"
+      }
+    ]
+  },
+  "footer": "St Aethelheard's Orthodox Church | Registered Charity No 1102841",
+  "eventsTitle": "Events",
+  "newsletterTitle": "Latest newsletter",
+  "serviceHeading": "Service Times",
+  "nextServiceHeading": "Next service",
+  "calendarHeading": "Service Calendar",
+  "galleryHeading": "Photo Gallery",
+  "galleryEmpty": "No galleries available yet.",
+  "galleryShareHeading": "Share Your Photos",
+  "galleryShareText": "If you have photos from our services or community events that you'd like to share, please contact us. We'd love to add them to our gallery.",
+  "videosHeading": "Videos",
+  "workshopCaptions": {
+    "IMG_1676.jpg": "The first stage of icon: drawing traced onto gessoed board.",
+    "IMG_1672.jpg": "Egg tempera underpainting",
+    "IMG_1675.jpg": "Iconographer at work",
+    "IMG_1671.jpg": "Iconographer at work",
+    "IMG_1673.jpg": "Iconographers at work"
+  }
+}

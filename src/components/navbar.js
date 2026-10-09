@@ -2,24 +2,30 @@ import * as React from "react"
 import { Link } from "gatsby"
 import { StaticImage } from "gatsby-plugin-image"
 import { PhoneIcon, Bars3Icon, XMarkIcon } from "@heroicons/react/24/outline"
-import navConfig from "../consts/nav.json"
+import site from "../../content/copy/site.json"
+const navConfig = { ...site.nav, phoneNumber: site.contact.phone }
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = React.useState(false)
 
   // Close menu when clicking outside
   React.useEffect(() => {
-    const handleClickOutside = (event) => {
-      const mobileMenu = document.getElementById('mobile-menu')
-      const menuButton = document.getElementById('menu-button')
-      
-      if (isMenuOpen && mobileMenu && !mobileMenu.contains(event.target) && !menuButton.contains(event.target)) {
+    const handleClickOutside = event => {
+      const mobileMenu = document.getElementById("mobile-menu")
+      const menuButton = document.getElementById("menu-button")
+
+      if (
+        isMenuOpen &&
+        mobileMenu &&
+        !mobileMenu.contains(event.target) &&
+        !menuButton.contains(event.target)
+      ) {
         setIsMenuOpen(false)
       }
     }
 
-    document.addEventListener('mousedown', handleClickOutside)
-    return () => document.removeEventListener('mousedown', handleClickOutside)
+    document.addEventListener("mousedown", handleClickOutside)
+    return () => document.removeEventListener("mousedown", handleClickOutside)
   }, [isMenuOpen])
 
   return (
@@ -30,8 +36,8 @@ const Navbar = () => {
           {/* Circle-framed logo placeholder */}
           <div className="w-12 h-12 rounded-full bg-white overflow-hidden flex items-center justify-center">
             <Link to="/">
-              <StaticImage 
-                src="../images/icon.jpg" 
+              <StaticImage
+                src="../images/icon.jpg"
                 alt="aethelheard icon"
                 className="w-full h-full object-cover"
                 placeholder="blurred"
@@ -39,7 +45,7 @@ const Navbar = () => {
               />
             </Link>
           </div>
-          
+
           {/* Church Name */}
           <div className="flex flex-col">
             <span className="font-semibold text-sm lg:text-base">
@@ -58,8 +64,8 @@ const Navbar = () => {
         <div className="hidden lg:flex items-center mr-2">
           {navConfig.links.map((link, index) => (
             <React.Fragment key={index}>
-              <Link 
-                to={link.target} 
+              <Link
+                to={link.target}
                 className="text-white hover:text-gray-200 px-2"
               >
                 {link.text}
@@ -78,7 +84,7 @@ const Navbar = () => {
         </div>
 
         {/* Mobile Menu Button */}
-        <button 
+        <button
           id="menu-button"
           className="lg:hidden z-50"
           onClick={() => setIsMenuOpen(!isMenuOpen)}
@@ -91,20 +97,20 @@ const Navbar = () => {
         </button>
 
         {/* Mobile Menu Overlay */}
-        <div 
+        <div
           className={`
             fixed inset-0 bg-black/50 transition-opacity duration-300
-            ${isMenuOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'}
+            ${isMenuOpen ? "opacity-100" : "opacity-0 pointer-events-none"}
             lg:hidden
           `}
         />
 
         {/* Mobile Menu */}
-        <div 
+        <div
           id="mobile-menu"
           className={`
             fixed top-0 right-0 h-full w-64 bg-[#5D001E] transform transition-transform duration-300 ease-in-out
-            ${isMenuOpen ? 'translate-x-0' : 'translate-x-full'}
+            ${isMenuOpen ? "translate-x-0" : "translate-x-full"}
             lg:hidden
             flex flex-col
             pt-20 px-4
@@ -112,7 +118,7 @@ const Navbar = () => {
           `}
         >
           {/* Close button */}
-          <button 
+          <button
             className="absolute top-4 right-4"
             onClick={() => setIsMenuOpen(false)}
           >
@@ -121,9 +127,9 @@ const Navbar = () => {
           {/* Mobile Navigation Links */}
           <div className="flex flex-col gap-4">
             {navConfig.links.map((link, index) => (
-              <Link 
+              <Link
                 key={index}
-                to={link.target} 
+                to={link.target}
                 className="text-white hover:text-gray-200 px-3 py-2"
                 onClick={() => setIsMenuOpen(false)}
               >

@@ -1,11 +1,12 @@
 import * as React from "react"
 import { services } from "../data/services"
+import site from "../../content/copy/site.json"
 
 const ServicesCalendar = () => {
   const [currentDate, setCurrentDate] = React.useState(new Date())
 
   // Monday-start index: 0 = Mon, 6 = Sun
-  const getMondayStartDay = (date) => (date.getDay() + 6) % 7
+  const getMondayStartDay = date => (date.getDay() + 6) % 7
 
   // Basic month data
   const year = currentDate.getFullYear()
@@ -19,9 +20,7 @@ const ServicesCalendar = () => {
   })
 
   // Convert services to a map for fast lookup
-  const serviceMap = Object.fromEntries(
-    services.map((s) => [s.date, s])
-  )
+  const serviceMap = Object.fromEntries(services.map(s => [s.date, s]))
 
   const previousMonth = () => {
     setCurrentDate(new Date(year, month - 1))
@@ -35,7 +34,7 @@ const ServicesCalendar = () => {
     <div className="mb-8">
       {/* Header */}
       <div className="flex items-center justify-between mb-4">
-        <h2 className="text-2xl font-semibold">Service Calendar</h2>
+        <h2 className="text-2xl font-semibold">{site.calendarHeading}</h2>
 
         <div className="flex gap-2">
           <button
@@ -63,7 +62,7 @@ const ServicesCalendar = () => {
 
       {/* Desktop Calendar */}
       <div className="hidden md:grid grid-cols-7 gap-2">
-        {["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((day) => (
+        {["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map(day => (
           <div key={day} className="text-center font-medium p-2 bg-gray-50">
             {day}
           </div>
@@ -75,8 +74,11 @@ const ServicesCalendar = () => {
         ))}
 
         {/* Days */}
-        {dates.map((date) => {
-          const dateKey = date.toISOString().split("T")[0]
+        {dates.map(date => {
+          const dateKey = `${year}-${String(month + 1).padStart(
+            2,
+            "0"
+          )}-${String(date.getDate()).padStart(2, "0")}`
           const service = serviceMap[dateKey] || null
           const cancelled = service?.type === "cancelled"
 
@@ -114,14 +116,11 @@ const ServicesCalendar = () => {
       {/* Mobile list */}
       <div className="md:hidden space-y-4">
         {services
-          .filter((s) => {
+          .filter(s => {
             const d = new Date(s.date)
-            return (
-              d.getFullYear() === year &&
-              d.getMonth() === month
-            )
+            return d.getFullYear() === year && d.getMonth() === month
           })
-          .map((s) => {
+          .map(s => {
             const dateObj = new Date(s.date)
             const cancelled = s.type === "cancelled"
 
@@ -151,9 +150,7 @@ const ServicesCalendar = () => {
                 )}
 
                 {cancelled && (
-                  <div className="mt-2 text-red-700 font-medium">
-                    Cancelled
-                  </div>
+                  <div className="mt-2 text-red-700 font-medium">Cancelled</div>
                 )}
               </div>
             )

@@ -1,0 +1,14 @@
+{
+  "events": [
+    {
+      "title": "Typica",
+      "schedule": "Sundays 10:30am",
+      "to": "/services"
+    },
+    {
+      "title": "Icon workshops",
+      "schedule": "Mondays 10am-12pm",
+      "to": "/icon-workshops"
+    }
+  ]
+}
