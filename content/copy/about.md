@@ -1,5 +1,5 @@
 ---
-key: about
+key: "about"
 title: "St Aethelheard's Orthodox Church"
 subtitle: "Louth, Lincolnshire"
 ---
@@ -16,13 +16,7 @@ COME AND SEE!
 
 The parish is blessed to have among her members a skilled iconographer, Sheila (in Orthodoxy Thecla) Read, who was one of the founding members of the community. Having originally trained in art, she was trained in iconography by Aidan Hart, a well-known iconographer based in Shrewsbury. She does commissions for clients all over the country and has painted the icons on the iconostasis in the church of St Aethelheard in Louth. These include icons of some of the saints of Britain, from the time when Britain was part of the one Holy, Universal, Apostolic Church. Two with Lincolnshire connections are St Guthlac of Crowland, known as the English St Anthony, and St Ostryth, Abbess of Bardney and niece of St Oswald.
 
-## Subdeacon Chad
-
-Subdeacon Chad was received into the Orthodox Church on the Feast of St Birinus, 3rd December 1998, within the Louth community. Between 2006 and 2008, and again in 2018, he tested his monastic vocation, becoming a novice at Holy Cross Hermitage in the USA, followed in 2018 as part of the original community at St Cuthbert’s monastery in Shropshire. He was subsequently ordained as a subdeacon in 2020 by our Bishop, His Eminence SILOUAN, Metropolitan of the Antiochian Orthodox Christian Archdiocese of the British Isles & Ireland. Since then he founded the Parish of St Hybald in Scunthorpe, alongside Father Alban. Subdeacon Chad is also a co-founder of parishes in Lincoln and Shrewsbury. As part of his work within St Aethelheard’s Community, Subdeacon Chad has been given roles in Catechism and Evangelisation. Subdeacon Chad is also a contributer to Orthodox Christian blogs and wesites.
-
 ## Reader Nikolai
-
-...
 
 ## Reader Ibrahim
 
