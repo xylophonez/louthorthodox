@@ -1,14 +1,6 @@
 {
   "exceptions": [
     {
-      "date": "2026-10-24",
-      "title": "Christmas Divine Liturgy",
-      "time": "18:00",
-      "location": "St Aethelheards, Louth",
-      "address": "Cemetery East Chapel, Louth Town Cemetery, Louth LN11 9QP",
-      "description": "Bring presents to be blessed."
-    },
-    {
       "date": "2026-11-15",
       "title": "Divine Liturgy",
       "time": "10:30",
@@ -23,6 +15,14 @@
       "location": "St Aethelheards, Louth",
       "address": "Cemetery East Chapel, Louth Town Cemetery, Louth LN11 9QP",
       "type": "replacement"
+    },
+    {
+      "date": "2026-12-24",
+      "title": "Christmas Divine Liturgy",
+      "time": "18:00",
+      "location": "St Aethelheards, Louth",
+      "address": "Cemetery East Chapel, Louth Town Cemetery, Louth LN11 9QP",
+      "description": "Bring presents to be blessed."
     }
   ]
 }
