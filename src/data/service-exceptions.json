@@ -7,6 +7,14 @@
       "location": "St Aethelheards, Louth",
       "type": "replacement",
       "address": "Cemetery East Chapel, Louth Town Cemetery, Louth LN11 9QP"
+    },
+    {
+      "date": "2026-12-20",
+      "title": "Divine Liturgy",
+      "time": "10:30",
+      "location": "St Aethelheards, Louth",
+      "address": "Cemetery East Chapel, Louth Town Cemetery, Louth LN11 9QP",
+      "type": "replacement"
     }
   ]
 }
