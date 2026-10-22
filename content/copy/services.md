@@ -1,6 +1,7 @@
 ---
 key: "services"
 title: "Sunday Services"
+subtitle: "Typica every Sunday at 10:30 and Divine Liturgy every third Sunday at 10:30."
 ---
 
 Every third Sunday of the month the Divine Liturgy is served with a visiting Priest.
