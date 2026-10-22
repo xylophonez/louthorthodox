@@ -1,8 +1,9 @@
 ---
-key: services
+key: "services"
 title: "Sunday Services"
-subtitle: ""
 ---
+
+Every third Sunday of the month the Divine Liturgy is served with a visiting Priest.
 
 A Typica is a service in the Orthodox Church that is performed when the Divine Liturgy (the main eucharistic service) cannot be celebrated, such as when a priest is unavailable. The service includes pre-Communion psalms, the specific scriptural readings for the day (Epistle and Gospel), and various prayers and hymns.
 
